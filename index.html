@@ -49,7 +49,7 @@ button{font:inherit;color:inherit}
 .d{font-family:var(--display);font-stretch:62%;font-weight:800;text-transform:uppercase;line-height:.95;letter-spacing:.002em}
 h2.d{font-size:clamp(2.7rem,7.2vw,5.6rem);text-wrap:balance}
 .eyebrow{font-size:.76rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--verde);margin-bottom:14px}
-.oscuro .eyebrow,.hero .eyebrow{color:#fff;opacity:.9}
+.oscuro .eyebrow,.hero .eyebrow{color:#fff}
 .sec{padding:clamp(72px,11vw,140px) 0}
 .oscuro{background:var(--pino);color:#fff}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -99,7 +99,7 @@ h2.d{font-size:clamp(2.7rem,7.2vw,5.6rem);text-wrap:balance}
 .proof{display:flex;flex-wrap:wrap;gap:8px 20px;list-style:none;padding:14px 0 0;border-top:1px solid var(--linea-clara);font-size:.82rem;font-weight:600;color:#fff}
 .proof li{display:flex;align-items:center;gap:8px}
 .proof img{width:34px;height:34px}
-.stars{color:var(--naranja);letter-spacing:.08em;font-size:.95em}
+.stars{display:inline-block;width:5.5em;height:1.05em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fbbc04' d='M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z'/%3E%3C/svg%3E") 0 50%/1.1em 1.05em repeat-x}
 @keyframes sube{from{transform:translateY(34px);opacity:0}to{transform:none;opacity:1}}
 @keyframes entra{from{transform:translateY(8%)}to{transform:none}}
 .h-title .t1,.h-title .t2,.h-title .t3{animation:sube .7s cubic-bezier(.2,.7,.2,1) both}
@@ -121,7 +121,6 @@ h2.d{font-size:clamp(2.7rem,7.2vw,5.6rem);text-wrap:balance}
   .h-badge{left:44%;top:auto;bottom:1svh;width:clamp(190px,17vw,270px)}
   .h-copy{position:absolute;left:var(--gut);bottom:6svh;margin:0;padding:0;width:min(40vw,520px);gap:22px}
   .lead{font-size:clamp(1.15rem,1.75vw,1.7rem);max-width:24ch}
-  .lead .w{color:color-mix(in srgb,#fff calc(clamp(0,(var(--p,0)*1.5 - var(--i)*.11)*5,1)*100%),#cfe8d6)}
   .h-cta .btn{flex:0 0 auto}
 }
 @media (min-width:900px) and (max-height:720px){
@@ -179,6 +178,7 @@ html.js .pl-comp.vivo .pl-bicho{animation:huye 5s ease-in-out calc(var(--i)*-1.2
 .svc-fotos img.g{width:100%;height:100%;object-fit:cover}
 .svc-txt{padding:24px 22px 26px;display:grid;gap:10px;align-content:center}
 .svc .num{font-size:.8rem;font-weight:700;letter-spacing:.14em;opacity:.7}
+.svc.b .num{opacity:1}
 .svc.c .num,.p2 .paso-txt b,.p3 .paso-txt b{opacity:1}
 .p2 .paso-n,.p3 .paso-n{opacity:.2}
 .svc h3{font-size:clamp(2.2rem,5.4vw,4.2rem)}
@@ -260,7 +260,7 @@ html.js .opi-fig.vivo .chip{animation:flota2 6s ease-in-out calc(var(--i)*-2s) i
 .g-res small{font-size:.82rem;color:#5f6368;font-weight:500}
 .g-logo{width:20px;height:20px;flex:none}
 .g-logo-xl{width:44px;height:44px}
-.g-est{color:#fbbc04;letter-spacing:.06em;font-size:1.15rem;line-height:1}
+.g-est{display:block;width:5.6em;height:1.1em;font-size:1.05rem;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fbbc04' d='M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z'/%3E%3C/svg%3E") 0 50%/1.12em 1.1em repeat-x}
 .g-carr{position:relative}
 .g-lista{list-style:none;margin:0;padding:4px 2px 18px;display:grid;grid-auto-flow:column;grid-auto-columns:min(84%,340px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
 .g-lista::-webkit-scrollbar{display:none}
@@ -340,7 +340,7 @@ dialog.lb::backdrop{background:rgba(6,18,11,.94)}
 
 /* Proceso: tarjetas que se apilan + anillo de avance */
 .pro{background:var(--pino);color:#fff;padding-bottom:clamp(56px,8vw,110px)}
-.pro .eyebrow{color:#fff;opacity:.9}
+.pro .eyebrow{color:#fff}
 .pro-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:30px}
 .pro-cab h2.d{font-size:clamp(2.6rem,6vw,4.6rem)}
 .anillo{display:none}
@@ -476,7 +476,7 @@ html.js .rv.in{opacity:1;translate:0 0}
       <ul class="proof">
         <li><img src="img/iso-160.webp" width="160" height="160" alt="" loading="lazy">ISO 9001:2015</li>
         <li>Más de 20 años de experiencia</li>
-        <li><span class="stars" aria-hidden="true">★★★★★</span>Excelente en Google · 70 reseñas</li>
+        <li><span class="stars" aria-hidden="true"></span>Excelente en Google · 70 reseñas</li>
       </ul>
     </div>
   </div>
@@ -533,16 +533,16 @@ html.js .rv.in{opacity:1;translate:0 0}
       </div>
       <div class="g-res rv">
         <svg class="g-logo g-logo-xl" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
-        <div><b>Excelente</b><span class="g-est" role="img" aria-label="Calificación de 5 estrellas">★★★★★</span><small>A base de 70 reseñas en Google</small></div>
+        <div><b>Excelente</b><span class="g-est" role="img" aria-label="Calificación de 5 estrellas"></span><small>A base de 70 reseñas en Google</small></div>
       </div>
     </div>
     <div class="g-carr rv" id="gCarr">
       <ul class="g-lista" id="gLista" aria-label="Reseñas de clientes en Google">
-        <li class="g-card"><div class="g-top"><span class="g-av" style="background:#c2185b" aria-hidden="true">A</span><span class="g-quien"><b>Ani R.</b><small>Reseña de Google</small></span><svg class="g-logo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg></div><span class="g-est" role="img" aria-label="5 de 5 estrellas">★★★★★</span><p>Es la primera vez que contratamos el servicio y muy puntuales, explican todo y muy atentos, garantizando eficacia en el servicio</p></li>
-        <li class="g-card"><div class="g-top"><span class="g-av" style="background:#5e35b1" aria-hidden="true">S</span><span class="g-quien"><b>Santiago Ruiz Amaya</b><small>Reseña de Google</small></span><svg class="g-logo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg></div><span class="g-est" role="img" aria-label="5 de 5 estrellas">★★★★★</span><p>Servicio rapido y atencion impecable. Recomendado.</p></li>
-        <li class="g-card"><div class="g-top"><span class="g-av" style="background:#00897b" aria-hidden="true">U</span><span class="g-quien"><b>Uriel Montero P</b><small>Reseña de Google</small></span><svg class="g-logo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg></div><span class="g-est" role="img" aria-label="5 de 5 estrellas">★★★★★</span><p>Atendio bien las dudas y/o sugerencias que me surgieron, acordonando bien el area a fumigar</p></li>
-        <li class="g-card"><div class="g-top"><span class="g-av" style="background:#ef6c00" aria-hidden="true">L</span><span class="g-quien"><b>Lulu Pagola</b><small>Reseña de Google</small></span><svg class="g-logo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg></div><span class="g-est" role="img" aria-label="5 de 5 estrellas">★★★★★</span><p>Súper buen servicio. Lo recomiendo ampliamente</p></li>
-        <li class="g-card"><div class="g-top"><span class="g-av" style="background:#1e88e5" aria-hidden="true">S</span><span class="g-quien"><b>Sonia Serrato</b><small>Reseña de Google</small></span><svg class="g-logo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg></div><span class="g-est" role="img" aria-label="5 de 5 estrellas">★★★★★</span><p>Todo bien recomendado</p></li>
+        <li class="g-card"><div class="g-top"><span class="g-av" style="background:#c2185b" aria-hidden="true">A</span><span class="g-quien"><b>Ani R.</b><small>Reseña de Google</small></span><svg class="g-logo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg></div><span class="g-est" role="img" aria-label="5 de 5 estrellas"></span><p>Es la primera vez que contratamos el servicio y muy puntuales, explican todo y muy atentos, garantizando eficacia en el servicio</p></li>
+        <li class="g-card"><div class="g-top"><span class="g-av" style="background:#5e35b1" aria-hidden="true">S</span><span class="g-quien"><b>Santiago Ruiz Amaya</b><small>Reseña de Google</small></span><svg class="g-logo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg></div><span class="g-est" role="img" aria-label="5 de 5 estrellas"></span><p>Servicio rapido y atencion impecable. Recomendado.</p></li>
+        <li class="g-card"><div class="g-top"><span class="g-av" style="background:#00897b" aria-hidden="true">U</span><span class="g-quien"><b>Uriel Montero P</b><small>Reseña de Google</small></span><svg class="g-logo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg></div><span class="g-est" role="img" aria-label="5 de 5 estrellas"></span><p>Atendio bien las dudas y/o sugerencias que me surgieron, acordonando bien el area a fumigar</p></li>
+        <li class="g-card"><div class="g-top"><span class="g-av" style="background:#ef6c00" aria-hidden="true">L</span><span class="g-quien"><b>Lulu Pagola</b><small>Reseña de Google</small></span><svg class="g-logo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg></div><span class="g-est" role="img" aria-label="5 de 5 estrellas"></span><p>Súper buen servicio. Lo recomiendo ampliamente</p></li>
+        <li class="g-card"><div class="g-top"><span class="g-av" style="background:#1e88e5" aria-hidden="true">S</span><span class="g-quien"><b>Sonia Serrato</b><small>Reseña de Google</small></span><svg class="g-logo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg></div><span class="g-est" role="img" aria-label="5 de 5 estrellas"></span><p>Todo bien recomendado</p></li>
       </ul>
       <div class="g-nav"><button type="button" id="gPrev" aria-label="Reseñas anteriores">←</button><button type="button" id="gNext" aria-label="Más reseñas">→</button></div>
     </div>
