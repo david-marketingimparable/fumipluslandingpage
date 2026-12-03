@@ -116,7 +116,7 @@ h2.d{font-size:clamp(2.7rem,7.2vw,5.6rem);text-wrap:balance}
   .h-badge{left:44%;top:auto;bottom:1svh;width:clamp(190px,17vw,270px)}
   .h-copy{position:absolute;left:var(--gut);bottom:6svh;margin:0;padding:0;width:min(40vw,520px);gap:22px}
   .lead{font-size:clamp(1.15rem,1.75vw,1.7rem);max-width:24ch}
-  .lead .w{opacity:clamp(.34,calc((var(--p,0)*1.5 - var(--i)*.11)*5 + .34),1)}
+  .lead .w{color:color-mix(in srgb,#fff calc(clamp(0,(var(--p,0)*1.5 - var(--i)*.11)*5,1)*100%),#8fa597)}
   .h-cta .btn{flex:0 0 auto}
 }
 @media (min-width:900px) and (max-height:720px){
@@ -354,7 +354,7 @@ html.js .rv.in{opacity:1;translate:0 0}
   html{scroll-behavior:auto}
   html.js .rv,html.js .pests li .rv{opacity:1!important;translate:none!important;transition:none}
   .h-title .t1,.h-title .t2,.h-title .t3,.h-fg{animation:none}
-  .lead .w{opacity:1!important}
+  .lead .w{opacity:1!important;color:inherit!important}
   .btn,.pest img,.flecha::after,.barra{transition:none}
   html.js .arco{scale:1!important;opacity:1!important;transition:none}
   html.js .arco>img{translate:-56% 0!important;transition:none}
