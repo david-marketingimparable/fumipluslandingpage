@@ -212,6 +212,22 @@ html.js .arco.in .arco-linea path{stroke-dashoffset:0}
 .opi-res .exc{font-size:clamp(3.4rem,9vw,6.4rem)}
 .opi-res .stars{font-size:1.5rem}
 .opi-res p{color:rgba(255,255,255,.8)}
+.opi-fig{margin:28px 0 0;max-width:420px;perspective:900px}
+.opi-tilt{position:relative;border-radius:22px;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.opi-fig img{display:block;width:100%;height:auto;aspect-ratio:5/4;object-fit:cover;border-radius:22px;box-shadow:0 26px 50px -28px rgba(0,0,0,.8)}
+.chip{position:absolute;display:flex;align-items:center;gap:8px;background:#fff;color:var(--tinta);border-radius:14px;padding:9px 13px;font-size:.8rem;font-weight:600;line-height:1.25;box-shadow:0 14px 30px -14px rgba(0,0,0,.6);translate:calc(var(--mx,0)*var(--z)*1px) calc(var(--my,0)*var(--z)*1px);transition:translate .45s cubic-bezier(.2,.7,.2,1)}
+.chip b{color:var(--naranja);font-size:.95rem;letter-spacing:.05em}
+.ch1{left:-14px;top:18px}
+.ch2{right:-14px;top:42%;flex-direction:column;gap:0;padding:10px 16px;text-align:center}
+.ch2 b{font-family:var(--display);font-stretch:62%;font-weight:800;font-size:2.1rem;line-height:1;color:var(--verde);letter-spacing:0}
+.ch3{left:18px;right:44px;bottom:-16px;font-weight:500;font-style:italic}
+html.js .opi-fig img{clip-path:inset(12% 12% 12% 12% round 22px);opacity:0;transition:clip-path 1s cubic-bezier(.2,.7,.2,1),opacity .5s ease}
+html.js .opi-fig.in img{clip-path:inset(0 0 0 0 round 22px);opacity:1}
+html.js .opi-fig .chip{opacity:0;scale:.6;transition:opacity .4s ease,scale .6s cubic-bezier(.3,1.5,.5,1),translate .45s cubic-bezier(.2,.7,.2,1);transition-delay:calc(.55s + var(--i)*.18s),calc(.55s + var(--i)*.18s),0s}
+html.js .opi-fig.in .chip{opacity:1;scale:1}
+html.js .opi-fig.vivo .chip{animation:flota2 6s ease-in-out calc(var(--i)*-2s) infinite}
+@keyframes flota2{0%,100%{margin-top:0}50%{margin-top:-6px}}
+@media (max-width:560px){.ch1{left:-6px}.ch2{right:-6px}}
 .opi-res .mejor{font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#fff;margin-top:14px;max-width:30ch}
 .citas{list-style:none;padding:0}
 .citas li{padding:26px 0;border-top:1px solid var(--linea-clara);display:grid;gap:12px}
@@ -221,7 +237,7 @@ html.js .arco.in .arco-linea path{stroke-dashoffset:0}
 .citas cite::before{content:"";width:18px;height:1.5px;background:var(--naranja)}
 @media (min-width:900px){
   .opi-grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:80px}
-  .opi-res{position:sticky;top:calc(var(--head) + 40px)}
+  .opi-res{position:sticky;top:calc(var(--head) + 32px)}
 }
 
 /* Beneficios */
@@ -230,6 +246,17 @@ html.js .arco.in .arco-linea path{stroke-dashoffset:0}
 .ben ul{list-style:none;padding:0;margin-top:28px}
 .ben li{display:flex;gap:16px;align-items:baseline;padding:16px 0;border-top:1px solid var(--linea);font-weight:600;font-size:1.05rem}
 .ben li:last-child{border-bottom:1px solid var(--linea)}
+.ben-fig{position:relative;max-width:760px;justify-self:center;width:100%}
+.ben-base{display:block;width:100%;height:auto}
+.ben-ic{position:absolute;left:var(--x);top:var(--y);width:16.93%;height:auto}
+html.js .ben-fig.rv{opacity:1;translate:none}
+html.js .ben-base{scale:.86;opacity:0;transition:scale 1s cubic-bezier(.16,.84,.24,1),opacity .5s ease}
+html.js .ben-fig.in .ben-base{scale:1;opacity:1}
+html.js .ben-ic{translate:var(--dx) var(--dy);scale:.2;rotate:-25deg;opacity:0;transition:translate .95s cubic-bezier(.2,1.25,.4,1),scale .95s cubic-bezier(.2,1.25,.4,1),rotate .95s cubic-bezier(.2,1.1,.4,1),opacity .35s ease;transition-delay:calc(.35s + var(--i)*.12s)}
+html.js .ben-fig.in .ben-ic{translate:0 0;scale:1;rotate:0deg;opacity:1}
+html.js .ben-fig.listo .ben-ic{transition:none;animation:flota 5s ease-in-out calc(var(--i)*-.8s) infinite}
+@keyframes flota{0%,100%{translate:0 0}50%{translate:0 -4%}}
+
 .ben li::before{content:"";flex:none;width:.62em;height:.34em;border-left:2.5px solid var(--verde);border-bottom:2.5px solid var(--verde);rotate:-45deg;translate:0 -.2em}
 @media (min-width:900px){.ben-grid{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:56px}}
 
@@ -329,6 +356,8 @@ dialog.lb::backdrop{background:rgba(6,18,11,.94)}
 @media (min-width:900px){
   .cot-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:64px;align-items:start}
   .form{padding:38px 36px}
+  /* el formulario acompaña al lector y termina al lado del técnico */
+  .form{position:sticky;bottom:24px;align-self:end}
   .dos-col{grid-template-columns:1fr 1fr}
 }
 
@@ -362,9 +391,13 @@ html.js .rv.in{opacity:1;translate:0 0}
   html.js .arco-linea path{stroke-dashoffset:0!important;transition:none}
   .paso{position:relative!important;top:auto!important;height:auto!important;min-height:260px;margin-bottom:16px!important}
   .pro-cab{position:static!important}
+  html.js .opi-fig img,html.js .opi-fig .chip{clip-path:none!important;opacity:1!important;scale:1!important;transition:none!important;animation:none!important}
+  html.js .ben-base,html.js .ben-ic{scale:1!important;opacity:1!important;translate:none!important;rotate:none!important;transition:none!important;animation:none!important}
   .hero{height:auto!important}
   .stage{position:relative!important}
 }
+@media (min-width:900px) and (max-height:700px){.form{position:static;align-self:start}}
+@media (min-width:900px) and (max-height:820px){.opi-res{position:static}}
 </style>
 </head>
 <body>
@@ -468,6 +501,14 @@ html.js .rv.in{opacity:1;translate:0 0}
       <p class="stars rv" role="img" aria-label="Cinco estrellas">★★★★★</p>
       <p class="rv">A base de 70 reseñas en Google</p>
       <p class="mejor rv">La empresa mejor calificada de fumigación en NL</p>
+      <figure class="opi-fig" id="opiFig">
+        <div class="opi-tilt">
+          <img src="img/tecnico-satisfecho-800.webp" srcset="img/tecnico-satisfecho-520.webp 520w, img/tecnico-satisfecho-800.webp 800w" sizes="(min-width: 900px) 420px, 92vw" width="800" height="640" loading="lazy" alt="Técnico de FumiPlus con el pulgar arriba junto a la unidad de servicio">
+          <span class="chip ch1" style="--i:0;--z:1.6"><b aria-hidden="true">★★★★★</b>Excelente en Google</span>
+          <span class="chip ch2" style="--i:1;--z:2.4"><b id="opiNum">70</b>reseñas</span>
+          <span class="chip ch3" style="--i:2;--z:1.1">“Servicio rápido y atención impecable.”</span>
+        </div>
+      </figure>
     </div>
     <ul class="citas">
       <li class="rv"><blockquote>Es la primera vez que contratamos el servicio y muy puntuales, explican todo y muy atentos, garantizando eficacia en el servicio</blockquote><cite>Ani R.</cite></li>
@@ -487,7 +528,6 @@ html.js .rv.in{opacity:1;translate:0 0}
         <p class="eyebrow rv">Control de plagas en Monterrey</p>
         <h2 class="d rv">¿Con qué plaga tienes problemas?</h2>
       </div>
-      <p class="txt rv">Elige la tuya y te cotizamos por WhatsApp según tu zona y el espacio a fumigar.</p>
     </div>
     <ul class="pests">
       <li><a class="pest rv" href="https://wa.me/528120036727" data-wa="¡Hola! Tengo un problema de cucarachas y necesito una cotización de fumigación." data-contacto="whatsapp" data-lugar="plaga-cucarachas">
@@ -562,7 +602,6 @@ html.js .rv.in{opacity:1;translate:0 0}
   <div class="gal-stage">
     <div class="gal-cab">
       <h2 class="d">Así trabajamos</h2>
-      <p>32 fotos de trabajo real en casas, comercios e industria. Toca una para ampliarla.</p>
     </div>
     <div class="gal-intro" aria-hidden="true">
       <p class="d">Así<br>trabajamos</p>
@@ -595,9 +634,17 @@ html.js .rv.in{opacity:1;translate:0 0}
         <li class="rv">Procedimientos con apego a normatividad</li>
       </ul>
     </div>
-    <img class="rv" src="img/equipo-1024.webp"
-      srcset="img/equipo-768.webp 768w, img/equipo-1024.webp 1024w"
-      sizes="(min-width: 900px) 640px, 92vw" width="1024" height="683" loading="lazy" alt="Técnico de FumiPlus rodeado de íconos de sus beneficios">
+    <div class="ben-fig rv" id="benFig">
+      <img class="ben-base" src="img/beneficios-1024.webp"
+        srcset="img/beneficios-768.webp 768w, img/beneficios-1024.webp 1024w"
+        sizes="(min-width: 900px) 640px, 92vw" width="1024" height="683" loading="lazy" alt="Técnico de FumiPlus rodeado de íconos de sus beneficios: protección, hogar, productos biodegradables, cobertura, mascotas y procedimientos">
+      <img class="ben-ic" src="img/ben-ic1.webp" width="220" height="220" loading="lazy" alt="" style="--x:19.4%;--y:5.37%;--dx:131%;--dy:126%;--i:0">
+      <img class="ben-ic" src="img/ben-ic2.webp" width="220" height="220" loading="lazy" alt="" style="--x:61.65%;--y:5.37%;--dx:-119%;--dy:126%;--i:1">
+      <img class="ben-ic" src="img/ben-ic3.webp" width="220" height="220" loading="lazy" alt="" style="--x:6.84%;--y:37.11%;--dx:205%;--dy:1%;--i:2">
+      <img class="ben-ic" src="img/ben-ic4.webp" width="220" height="220" loading="lazy" alt="" style="--x:75.33%;--y:37.3%;--dx:-200%;--dy:0%;--i:3">
+      <img class="ben-ic" src="img/ben-ic5.webp" width="220" height="220" loading="lazy" alt="" style="--x:14.32%;--y:69.34%;--dx:161%;--dy:-126%;--i:4">
+      <img class="ben-ic" src="img/ben-ic6.webp" width="220" height="220" loading="lazy" alt="" style="--x:67.25%;--y:69.63%;--dx:-152%;--dy:-127%;--i:5">
+    </div>
   </div>
 </section>
 
@@ -819,8 +866,30 @@ html.js .rv.in{opacity:1;translate:0 0}
     new IntersectionObserver(function(en,o){ if(!en[0].isIntersecting)return; o.disconnect(); var t0=null; (function paso(ts){ if(t0===null)t0=ts; var k=clamp((ts-t0)/900); v.textContent=Math.round(1+19*(1-Math.pow(1-k,3))); if(k<1)requestAnimationFrame(paso) })(performance.now()) },{threshold:.6}).observe(v);
     new IntersectionObserver(function(en){cotVisible=en[0].isIntersecting;pedir()},{threshold:.15}).observe(cot);
     /* El arco crece al mismo tiempo que aparece el texto (en celular, cuando ya se ve) */
+    new IntersectionObserver(function(en,o){ if(en[0].isIntersecting){o.disconnect();setTimeout(function(){$('#benFig').classList.add('listo')},2300)} },{rootMargin:'0px 0px -8% 0px',threshold:.08}).observe($('#benFig'));
     new IntersectionObserver(function(en,o){ if(en[0].isIntersecting){$('#arco').classList.add('in');o.disconnect()} },{rootMargin:'0px 0px -8% 0px',threshold:desk.matches?.02:.28}).observe($('#arcoCaja'));
   } else { rv.forEach(function(el){el.classList.add('in')}); $('#arco').classList.add('in'); }
+
+
+  /* Tarjeta de opiniones: aparece, cuenta las reseñas y se inclina con el puntero */
+  var opi=$('#opiFig'), opiT=$('.opi-tilt'), opiNum=$('#opiNum');
+  function opiEntra(){
+    opi.classList.add('in');
+    if(reduce.matches) return;
+    var t0=null; (function paso(ts){ if(t0===null)t0=ts; var k=clamp((ts-t0-500)/1100); opiNum.textContent=Math.round(70*(1-Math.pow(1-k,3))); if(k<1)requestAnimationFrame(paso) })(performance.now());
+    setTimeout(function(){opi.classList.add('vivo')},1600);
+  }
+  if('IntersectionObserver' in window&&!reduce.matches){
+    new IntersectionObserver(function(en,o){ if(en[0].isIntersecting){o.disconnect();opiEntra()} },{threshold:.3}).observe(opi);
+    if(matchMedia('(hover: hover) and (pointer: fine)').matches){
+      opi.addEventListener('pointermove',function(e){
+        var b=opi.getBoundingClientRect(), x=(e.clientX-b.left)/b.width-.5, y=(e.clientY-b.top)/b.height-.5;
+        opiT.style.setProperty('--ry',(x*10).toFixed(2)+'deg'); opiT.style.setProperty('--rx',(-y*10).toFixed(2)+'deg');
+        opi.style.setProperty('--mx',(x*14).toFixed(1)); opi.style.setProperty('--my',(y*14).toFixed(1));
+      });
+      opi.addEventListener('pointerleave',function(){ ['--rx','--ry'].forEach(function(v){opiT.style.removeProperty(v)}); opi.style.removeProperty('--mx'); opi.style.removeProperty('--my'); });
+    }
+  } else { opi.classList.add('in'); }
 
   /* Formulario: arma el mensaje y abre WhatsApp */
   var form=$('#form'), nota=$('#formNota');
@@ -841,5 +910,6 @@ html.js .rv.in{opacity:1;translate:0 0}
   });
 })();
 </script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.7 14.900L2 22l5.200-1.300A10 10 0 1 0 12 2Zm0 1.800a8.200 8.200 0 1 1-4.300 15.200l-.3-.2-2.800.7.7-2.700-.2-.3A8.200 8.200 0 0 1 12 3.800Zm-3.300 3.400c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.400s1 2.800 1.200 3c.1.2 2 3.200 5 4.400 2.400 1 2.900.8 3.500.7.5 0 1.700-.7 1.900-1.300.2-.7.2-1.200.2-1.300-.1-.2-.3-.2-.6-.4l-1.900-.9c-.3-.1-.5-.1-.7.1l-.9 1.100c-.1.2-.3.2-.6.1-.3-.2-1.200-.5-2.300-1.400-.8-.8-1.400-1.700-1.600-2-.1-.3 0-.4.1-.6l.5-.5.3-.5c.1-.2 0-.4 0-.6l-.9-2.100c-.2-.5-.4-.5-.6-.5Z"/></symbol></svg>
 </body>
 </html>
