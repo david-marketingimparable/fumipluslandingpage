@@ -396,7 +396,8 @@ html.js .rv.in{opacity:1;translate:0 0}
   .hero{height:auto!important}
   .stage{position:relative!important}
 }
-@media (min-width:900px) and (max-height:700px){.form{position:static;align-self:start}}
+@media (min-width:900px) and (max-height:820px){.form{padding:26px 30px;gap:11px}.form h3{font-size:1.7rem}.campo{gap:4px}.campo input,.campo select{min-height:42px}}
+@media (min-width:900px){.form.alto{position:relative;bottom:auto}}
 @media (min-width:900px) and (max-height:820px){.opi-res{position:static}}
 </style>
 </head>
@@ -890,6 +891,11 @@ html.js .rv.in{opacity:1;translate:0 0}
       opi.addEventListener('pointerleave',function(){ ['--rx','--ry'].forEach(function(v){opiT.style.removeProperty(v)}); opi.style.removeProperty('--mx'); opi.style.removeProperty('--my'); });
     }
   } else { opi.classList.add('in'); }
+
+
+  /* Si el formulario no cabe en la pantalla, deja de acompañar y se queda junto al técnico */
+  function medirForm(){ var f=$('#form'); if(!f) return; f.classList.remove('alto'); var hd=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--head'))||76; if(f.offsetHeight+hd+40>innerHeight) f.classList.add('alto'); }
+  medirForm(); window.addEventListener('resize',medirForm);
 
   /* Formulario: arma el mensaje y abre WhatsApp */
   var form=$('#form'), nota=$('#formNota');
