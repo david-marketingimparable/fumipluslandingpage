@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fumigación en Monterrey para Casas y Negocios | FumiPlus</title>
-<meta name="description" content="Fumigación en Monterrey para casas y negocios. Control de plagas con más de 20 años de experiencia: cucarachas, chinches, roedores, pulgas, garrapatas y más. Cotiza por WhatsApp.">
-<meta name="theme-color" content="#0c2417">
+<title>Fumigación en Monterrey para Negocios e Industria | FumiPlus</title>
+<meta name="description" content="Fumigación en Monterrey para negocios, industria y hogares. Control de plagas con más de 20 años de experiencia: cucarachas, chinches, roedores, pulgas, garrapatas y más. Cotiza por WhatsApp.">
+<meta name="theme-color" content="#208840">
 <link rel="icon" href="img/favicon-32x32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="img/favicon-180x180.png">
 <link rel="preload" as="image" fetchpriority="high"
@@ -16,12 +16,14 @@
 <style>
 @font-face{font-family:'Archivo';font-style:normal;font-weight:700 900;font-stretch:62%;font-display:swap;src:url(fonts/archivo-condensada.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'Montserrat';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/montserrat.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-/* Plan: verde profundo + papel verdoso, naranja solo para la acción.
+/* Plan: verde FumiPlus (#208840, el del logotipo) como fondo de los bloques de color; lima y naranja solo como detalle.
    Titulares condensados en mayúsculas (eco del sello "Express"), cuerpo en Montserrat (tipografía actual de la marca).
    Portada por capas, tarjetas de servicio que se apilan, galería que se encoge a mosaico. */
 :root{
-  --pino:#0c2417;
-  --pino-2:#143424;
+  --pino:#208840;
+  --pino-2:#1a7336;
+  --hondo:#145c2b;
+  --lima:#8cc43c;
   --verde:#1b7a3c;
   --naranja:#f4841f;--wa:#1f803d;
   --papel:#f3f5ef;
@@ -47,7 +49,7 @@ button{font:inherit;color:inherit}
 .d{font-family:var(--display);font-stretch:62%;font-weight:800;text-transform:uppercase;line-height:.95;letter-spacing:.002em}
 h2.d{font-size:clamp(2.7rem,7.2vw,5.6rem);text-wrap:balance}
 .eyebrow{font-size:.76rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--verde);margin-bottom:14px}
-.oscuro .eyebrow{color:var(--naranja)}
+.oscuro .eyebrow,.hero .eyebrow{color:#fff;opacity:.9}
 .sec{padding:clamp(72px,11vw,140px) 0}
 .oscuro{background:var(--pino);color:#fff}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -59,8 +61,11 @@ h2.d{font-size:clamp(2.7rem,7.2vw,5.6rem);text-wrap:balance}
 .btn-wa:hover{background:#176b34;transform:translateY(-2px)}
 .btn-linea{border:1.5px solid currentColor;background:transparent}
 .btn-linea:hover{background:rgba(255,255,255,.1)}
-.tel{font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:.5em;min-height:48px}
-.tel span{border-bottom:1.5px solid currentColor;padding-bottom:1px}
+/* Sobre verde, el botón de WhatsApp va en blanco */
+.hero .btn-wa{background:#fff;color:var(--pino)}
+.hero .btn-wa:hover{background:#eaf5ec}
+/* Llamar: solo en celular. En computadora no se muestra ni botón ni número */
+@media (min-width:900px){.solo-cel{display:none!important}}
 .flecha{display:inline-flex;align-items:center;gap:.45em;font-weight:700;text-decoration:none}
 .flecha::after{content:"→";color:var(--naranja);transition:translate .2s ease}
 .flecha:hover::after{translate:4px 0}
@@ -70,23 +75,18 @@ h2.d{font-size:clamp(2.7rem,7.2vw,5.6rem);text-wrap:balance}
 .top.solid{background:var(--pino);box-shadow:0 1px 0 var(--linea-clara)}
 .marca{align-self:stretch;display:flex;align-items:center;background:#fff;padding:0 16px;border-radius:0 0 14px 14px;box-shadow:0 8px 20px -12px rgba(6,18,11,.55)}
 .marca img{display:block;width:112px;height:auto}
-.top-acc{display:flex;align-items:center;gap:22px}
-.top .btn{min-height:42px;font-size:.9rem;padding:0 1.15em}
-/* El botón del encabezado solo aparece cuando el de la portada ya no se ve (en celular lo cubre la barra inferior) */
-.top .btn-wa{transition:opacity .3s ease,translate .3s ease,visibility 0s linear 0s}
-.top:not(.cta) .btn-wa{opacity:0;translate:0 -8px;visibility:hidden;pointer-events:none;transition:opacity .3s ease,translate .3s ease,visibility 0s linear .3s}
-@media (max-width:899px){.top .btn-wa{display:none}}
 
 /* Portada */
 .hero{background:var(--pino);color:#fff;position:relative}
 .stage{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;isolation:isolate}
 .h-photo{position:absolute;top:0;left:0;right:0;height:60vh;height:60svh;overflow:hidden;z-index:0}
 .h-photo img{position:absolute;top:0;left:0;width:max(192.3%,75svh);max-width:none;translate:0 calc(-9% + var(--p,0)*5svh)}
-.h-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,36,23,.8) 0%,rgba(12,36,23,.42) 30%,rgba(12,36,23,0) 52%,rgba(12,36,23,0) 86%,var(--pino) 100%)}
+.h-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,115,54,.82) 0%,rgba(32,136,64,.4) 30%,rgba(32,136,64,0) 52%,rgba(32,136,64,0) 86%,var(--pino) 100%)}
 .h-title{position:absolute;z-index:1;top:calc(var(--head) + 5.5svh);left:var(--gut);right:0;pointer-events:none}
 .h-title .t1,.h-title .t2{display:block;white-space:nowrap;will-change:translate}
 .h-title .t1{font-size:19.3vw;translate:calc(var(--p,0)*-7vw) 0}
 .h-title .t2{font-size:15.9vw;translate:calc(var(--p,0)*5vw) 0}
+@media (max-width:899px){.h-title{z-index:3}.h-title .t3{font-size:clamp(1.05rem,5.6vw,1.5rem);box-shadow:0 8px 18px -10px rgba(0,0,0,.5)}}
 .h-title .t3{display:inline-block;background:var(--naranja);color:var(--tinta);font-size:1.5rem;line-height:1;padding:.3em .5em .24em;margin-top:.6rem;rotate:-2deg;transform-origin:0 50%}
 .h-fg{position:absolute;z-index:2;right:0;top:21svh;height:39svh;aspect-ratio:1024/672;clip-path:polygon(67% 0,100% 0,100% 100%,57% 100%,57% 56%,67% 50%);translate:0 calc(var(--p,0)*-3svh);-webkit-mask-image:linear-gradient(180deg,#000 84%,transparent 100%);mask-image:linear-gradient(180deg,#000 84%,transparent 100%)}
 .h-fg img{width:100%;height:100%;max-width:none}
@@ -94,8 +94,9 @@ h2.d{font-size:clamp(2.7rem,7.2vw,5.6rem);text-wrap:balance}
 .h-copy{position:relative;z-index:3;margin-top:60vh;margin-top:60svh;padding:30px var(--gut) 34px;display:grid;gap:18px}
 .lead{font-size:1.12rem;font-weight:500;line-height:1.4;max-width:30ch}
 .h-cta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px}
-.h-cta .btn{flex:1 1 240px}
-.proof{display:flex;flex-wrap:wrap;gap:8px 20px;list-style:none;padding:14px 0 0;border-top:1px solid var(--linea-clara);font-size:.82rem;font-weight:500;color:rgba(255,255,255,.86)}
+.h-cta .btn{flex:1 1 140px}
+.h-cta .btn-wa{flex-basis:220px}
+.proof{display:flex;flex-wrap:wrap;gap:8px 20px;list-style:none;padding:14px 0 0;border-top:1px solid var(--linea-clara);font-size:.82rem;font-weight:600;color:#fff}
 .proof li{display:flex;align-items:center;gap:8px}
 .proof img{width:34px;height:34px}
 .stars{color:var(--naranja);letter-spacing:.08em;font-size:.95em}
@@ -112,7 +113,7 @@ h2.d{font-size:clamp(2.7rem,7.2vw,5.6rem);text-wrap:balance}
   .stage{position:sticky;top:0;height:100vh;height:100svh;min-height:640px}
   .h-photo{left:auto;width:53%;height:auto;bottom:0}
   .h-photo img{width:max(192.3%,128svh);translate:0 calc(-22% + var(--p,0)*-2%);scale:calc(1.08 - var(--p,0)*.08);transform-origin:30% 60%}
-  .h-photo::after{background:linear-gradient(90deg,var(--pino) 0%,rgba(12,36,23,.4) 10%,rgba(12,36,23,0) 26%),linear-gradient(180deg,rgba(12,36,23,.8) 0%,rgba(12,36,23,.4) 34%,rgba(12,36,23,0) 56%)}
+  .h-photo::after{background:linear-gradient(90deg,var(--pino) 0%,rgba(32,136,64,.4) 10%,rgba(32,136,64,0) 26%),linear-gradient(180deg,rgba(26,115,54,.82) 0%,rgba(32,136,64,.4) 34%,rgba(32,136,64,0) 56%)}
   .h-title{top:19svh;left:var(--gut);right:var(--gut);translate:0 calc(var(--p,0)*-6svh);white-space:nowrap;font-size:8.35vw}
   .h-title .t1,.h-title .t2{display:inline-block;font-size:inherit;translate:none}
   .h-title .t3{display:block;width:max-content;font-size:clamp(1.5rem,2.3vw,2.3rem);margin-top:1.2svh}
@@ -120,7 +121,7 @@ h2.d{font-size:clamp(2.7rem,7.2vw,5.6rem);text-wrap:balance}
   .h-badge{left:44%;top:auto;bottom:1svh;width:clamp(190px,17vw,270px)}
   .h-copy{position:absolute;left:var(--gut);bottom:6svh;margin:0;padding:0;width:min(40vw,520px);gap:22px}
   .lead{font-size:clamp(1.15rem,1.75vw,1.7rem);max-width:24ch}
-  .lead .w{color:color-mix(in srgb,#fff calc(clamp(0,(var(--p,0)*1.5 - var(--i)*.11)*5,1)*100%),#8fa597)}
+  .lead .w{color:color-mix(in srgb,#fff calc(clamp(0,(var(--p,0)*1.5 - var(--i)*.11)*5,1)*100%),#cfe8d6)}
   .h-cta .btn{flex:0 0 auto}
 }
 @media (min-width:900px) and (max-height:720px){
@@ -135,13 +136,10 @@ h2.d{font-size:clamp(2.7rem,7.2vw,5.6rem);text-wrap:balance}
 .oscuro .cab p.txt{color:rgba(255,255,255,.78)}
 @media (min-width:900px){.cab.dos{grid-template-columns:1.25fr 1fr;align-items:end;gap:48px}}
 .pests{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--linea);border:1px solid var(--linea);list-style:none;padding:0}
-.pest{background:var(--papel);display:flex;flex-direction:column;gap:8px;padding:22px 18px 20px;text-decoration:none;min-height:100%;transition:background-color .25s ease}
-.pest:hover{background:var(--blanco)}
-.pest img{width:58px;height:58px;transition:translate .3s ease}
-.pest:hover img{translate:0 -4px}
+.pest{background:var(--papel);display:flex;flex-direction:column;gap:8px;padding:22px 18px 20px;min-height:100%}
+.pest img{width:58px;height:58px}
 .pest h3{font-size:1.75rem}
 .pest p{font-size:.9rem;color:var(--gris);line-height:1.45}
-.pest .flecha{margin-top:auto;padding-top:8px;font-size:.85rem}
 .pest.otra{background:var(--pino);color:#fff;justify-content:flex-end}
 .pest.otra p{color:rgba(255,255,255,.8)}
 @media (min-width:900px){
@@ -151,21 +149,40 @@ h2.d{font-size:clamp(2.7rem,7.2vw,5.6rem);text-wrap:balance}
   .pest h3{font-size:2.1rem}
 }
 
+/* Composición: técnico recortado sobre el círculo verde, plagas que se alejan */
+.pl-comp{position:relative;margin:0;width:min(100%,400px);aspect-ratio:1/1;justify-self:center}
+.pl-sol{position:absolute;left:12%;right:4%;top:12%;bottom:4%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#2fa653 0%,var(--pino) 55%,var(--pino-2) 100%)}
+.pl-aro{position:absolute;left:5%;right:-3%;top:5%;bottom:-3%;border-radius:50%;border:2px dashed var(--lima);opacity:.8}
+.pl-tec{position:absolute;right:12%;bottom:0;height:100%;width:auto;filter:drop-shadow(0 18px 20px rgba(10,40,20,.35))}
+.pl-bicho{position:absolute;left:var(--x);top:var(--y);width:21%;aspect-ratio:1;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 10px 22px -10px rgba(10,40,20,.5)}
+.pl-bicho img{width:70%;height:auto}
+.pl-bicho::after{content:"×";position:absolute;right:-4%;bottom:-4%;width:36%;aspect-ratio:1;border-radius:50%;background:#d93025;color:#fff;display:grid;place-items:center;font-weight:700;font-size:clamp(.9rem,1.6vw,1.15rem);line-height:1;box-shadow:0 0 0 3px #fff}
+.pl-chip{position:absolute;right:0;bottom:7%;background:var(--lima);color:var(--tinta);font-weight:700;font-size:.8rem;padding:8px 13px;border-radius:999px;box-shadow:0 10px 20px -10px rgba(0,0,0,.45)}
+html.js .pl-tec{opacity:0;translate:14% 0;transition:opacity .6s ease,translate .9s cubic-bezier(.2,.7,.2,1)}
+html.js .pl-sol{scale:.6;opacity:0;transition:scale 1s cubic-bezier(.16,.84,.24,1),opacity .5s ease}
+html.js .pl-bicho,html.js .pl-chip{opacity:0;scale:.3;transition:opacity .4s ease,scale .6s cubic-bezier(.3,1.5,.5,1);transition-delay:calc(.5s + var(--i,4)*.12s)}
+html.js .pl-comp.in .pl-tec{opacity:1;translate:0 0}
+html.js .pl-comp.in .pl-sol{scale:1;opacity:1}
+html.js .pl-comp.in .pl-bicho,html.js .pl-comp.in .pl-chip{opacity:1;scale:1}
+html.js .pl-comp.vivo .pl-bicho{animation:huye 5s ease-in-out calc(var(--i)*-1.2s) infinite}
+.pl-comp.vivo .pl-aro{animation:gira 40s linear infinite}
+@keyframes huye{0%,100%{translate:0 0}50%{translate:-8px -6px}}
+@media (min-width:900px){.pl-comp{width:min(100%,460px);justify-self:end;margin-bottom:-40px}}
+
 /* Servicios: tarjetas que se fijan y se apilan */
 .svcs{margin-top:clamp(72px,10vw,130px)}
 .svc{position:sticky;top:calc(var(--head) + 14px + var(--n)*14px);border-radius:22px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr);background:var(--blanco);color:var(--tinta);box-shadow:0 -1px 0 var(--linea),0 24px 60px -30px rgba(12,36,23,.45);margin-bottom:22px}
 .svc:last-child{margin-bottom:0}
 .svc.b{background:var(--pino);color:#fff}
-.svc.c{background:var(--verde);color:#fff}
+.svc.c{background:var(--lima);color:var(--tinta)}
 .svc-fotos{position:relative;aspect-ratio:1/1;overflow:hidden;background:var(--pino-2)}
 .svc-fotos img.g{width:100%;height:100%;object-fit:cover}
 .svc-txt{padding:24px 22px 26px;display:grid;gap:10px;align-content:center}
 .svc .num{font-size:.8rem;font-weight:700;letter-spacing:.14em;opacity:.7}
 .svc.c .num,.p2 .paso-txt b,.p3 .paso-txt b{opacity:1}
+.p2 .paso-n,.p3 .paso-n{opacity:.2}
 .svc h3{font-size:clamp(2.2rem,5.4vw,4.2rem)}
 .svc p{max-width:34ch;font-size:1.02rem}
-.svc .flecha{margin-top:8px}
-.svc.b .flecha::after,.svc.c .flecha::after{color:#fff}
 @media (min-width:900px){
   .svc{grid-template-columns:minmax(0,1fr) min(46%,calc(100svh - var(--head) - 120px),520px)}
   .svc-fotos{order:2}
@@ -211,11 +228,6 @@ html.js .arco.in .arco-linea path{stroke-dashoffset:0}
 }
 
 /* Testimonios */
-.opi-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:44px}
-.opi-res{display:grid;gap:10px;align-content:start}
-.opi-res .exc{font-size:clamp(3.4rem,9vw,6.4rem)}
-.opi-res .stars{font-size:1.5rem}
-.opi-res p{color:rgba(255,255,255,.8)}
 .opi-fig{margin:28px 0 0;max-width:420px;perspective:900px}
 .opi-tilt{position:relative;border-radius:22px;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .45s cubic-bezier(.2,.7,.2,1)}
 .opi-tilt>img{display:block;width:100%;height:auto;aspect-ratio:5/4;object-fit:cover;border-radius:22px;box-shadow:0 26px 50px -28px rgba(0,0,0,.8)}
@@ -227,8 +239,6 @@ html.js .arco.in .arco-linea path{stroke-dashoffset:0}
 .cofe{left:-26px;top:38%;flex-direction:column;align-items:flex-start;gap:5px;padding:10px 14px 12px;width:178px}
 .cofe small{font-size:.62rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#4c5a50}
 .cofe img{display:block;width:100%;height:auto;aspect-ratio:4/1;object-fit:contain;border-radius:0;box-shadow:none}
-.opi-nota{margin-top:40px;max-width:420px;font-size:.92rem;color:rgba(255,255,255,.8)}
-.opi-nota b{color:#fff}
 .sello-flechas{animation:recicla 6s cubic-bezier(.6,0,.3,1) infinite}
 @keyframes recicla{0%,72%{rotate:0deg}100%{rotate:120deg}}
 @keyframes gira{to{rotate:360deg}}
@@ -240,16 +250,37 @@ html.js .opi-fig.in .chip{opacity:1;scale:1}
 html.js .opi-fig.vivo .chip{animation:flota2 6s ease-in-out calc(var(--i)*-2s) infinite}
 @keyframes flota2{0%,100%{margin-top:0}50%{margin-top:-6px}}
 @media (max-width:560px){.sello{right:-8px;top:-22px;width:116px}.cofe{left:-8px;top:40%;width:146px;padding:8px 11px 10px}.cofe small{font-size:.56rem;letter-spacing:.1em;white-space:nowrap}}
-.opi-res .mejor{font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#fff;margin-top:14px;max-width:30ch}
-.citas{list-style:none;padding:0}
-.citas li{padding:26px 0;border-top:1px solid var(--linea-clara);display:grid;gap:12px}
-.citas li:last-child{border-bottom:1px solid var(--linea-clara)}
-.citas blockquote{font-size:clamp(1.12rem,2vw,1.5rem);font-weight:500;line-height:1.4;max-width:34ch;text-wrap:pretty}
-.citas cite{font-style:normal;font-size:.88rem;font-weight:600;color:rgba(255,255,255,.75);display:flex;align-items:center;gap:10px}
-.citas cite::before{content:"";width:18px;height:1.5px;background:var(--naranja)}
+
+/* Opiniones: tarjetas con formato de reseñas de Google */
+.opi-cab{display:grid;gap:26px;margin-bottom:34px}
+.opi-cab h2.d{font-size:clamp(2.4rem,5.6vw,4.6rem);max-width:16ch}
+.g-res{display:flex;align-items:center;gap:16px;background:#fff;color:#202124;border-radius:16px;padding:16px 22px;width:max-content;max-width:100%;box-shadow:0 16px 36px -20px rgba(0,0,0,.5)}
+.g-res div{display:grid;gap:2px}
+.g-res b{font-family:var(--display);font-stretch:62%;font-weight:800;text-transform:uppercase;font-size:1.9rem;line-height:1}
+.g-res small{font-size:.82rem;color:#5f6368;font-weight:500}
+.g-logo{width:20px;height:20px;flex:none}
+.g-logo-xl{width:44px;height:44px}
+.g-est{color:#fbbc04;letter-spacing:.06em;font-size:1.15rem;line-height:1}
+.g-carr{position:relative}
+.g-lista{list-style:none;margin:0;padding:4px 2px 18px;display:grid;grid-auto-flow:column;grid-auto-columns:min(84%,340px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.g-lista::-webkit-scrollbar{display:none}
+.g-card{scroll-snap-align:start;background:#fff;color:#202124;border-radius:14px;padding:20px 20px 22px;display:flex;flex-direction:column;gap:12px;font-family:Roboto,Arial,system-ui,sans-serif;box-shadow:0 1px 2px rgba(0,0,0,.18),0 18px 34px -22px rgba(0,0,0,.55)}
+.g-top{display:flex;align-items:center;gap:12px}
+.g-av{width:42px;height:42px;border-radius:50%;color:#fff;display:grid;place-items:center;font-size:1.2rem;font-weight:500;flex:none}
+.g-quien{display:grid;flex:1;min-width:0;line-height:1.3}
+.g-quien b{font-size:.98rem;font-weight:600;color:#202124}
+.g-quien small{font-size:.8rem;color:#5f6368}
+.g-card p{font-size:1rem;line-height:1.55;color:#3c4043}
+.g-nav{display:flex;gap:10px;justify-content:flex-end}
+.g-nav button{width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:var(--pino);font-size:1.2rem;font-weight:700;cursor:pointer;box-shadow:0 8px 18px -10px rgba(0,0,0,.5)}
+.g-nav button:disabled{opacity:.45;cursor:default}
+.opi .opi-grid{margin-top:clamp(56px,8vw,96px);display:grid;grid-template-columns:minmax(0,1fr);gap:40px;align-items:center}
+.opi .opi-fig{margin:24px 0 0}
+.opi .opi-nota{margin-top:0;font-size:clamp(1.15rem,2vw,1.6rem);font-weight:500;line-height:1.4;max-width:26ch;color:#fff}
 @media (min-width:900px){
-  .opi-grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:80px}
-  .opi-res{position:sticky;top:calc(var(--head) + 32px)}
+  .opi-cab{grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:48px}
+  .g-lista{grid-auto-columns:calc((100% - 32px)/3)}
+  .opi .opi-grid{grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:clamp(60px,8vw,120px)}
 }
 
 /* Beneficios */
@@ -275,9 +306,9 @@ html.js .ben-fig.listo .ben-ic{transition:none;animation:flota 5s ease-in-out ca
 /* Así trabajamos: de foto completa a mosaico */
 .gal{background:var(--pino);color:#fff;position:relative}
 .gal-stage{position:relative;padding:80px 0 60px;display:grid;justify-items:center;gap:26px;
-  --cols:5;--gap:6px;--tile:min(calc((100vw - 24px - 4*var(--gap))/5),calc((100svh - 312px - 6*var(--gap))/7))}
+  --cols:5;--gap:6px;--tile:min(calc((100vw - 24px - 4*var(--gap))/5),calc((100svh - 300px - 7*var(--gap))/8))}
 .gal-grid{display:flex;flex-wrap:wrap;justify-content:center;width:calc(var(--cols)*var(--tile) + (var(--cols) - 1)*var(--gap));gap:var(--gap)}
-.tile{display:block;flex:none;padding:0;border:0;background:var(--pino-2);width:var(--tile);height:var(--tile);cursor:zoom-in;overflow:hidden;border-radius:3px}
+.tile{display:block;flex:none;padding:0;border:0;background:var(--hondo);width:var(--tile);height:var(--tile);cursor:zoom-in;overflow:hidden;border-radius:3px}
 .tile img{width:100%;height:100%;object-fit:contain}
 .gal-cab{text-align:center;display:grid;gap:8px;padding:0 var(--gut)}
 .gal-cab h2.d{font-size:clamp(2.4rem,6vw,4.4rem)}
@@ -285,14 +316,14 @@ html.js .ben-fig.listo .ben-ic{transition:none;animation:flota 5s ease-in-out ca
 .gal-intro{display:none}
 @media (min-width:900px){
   html.pin .gal-stage{padding-bottom:36px}
-  .gal-stage{--cols:8;--gap:8px;--tile:min(calc((100vw - 80px - 7*var(--gap))/8),calc((100svh - 266px - 3*var(--gap))/4))}
+  .gal-stage{--cols:8;--gap:8px;--tile:min(calc((100vw - 80px - 7*var(--gap))/8),calc((100svh - 250px - 4*var(--gap))/5))}
 }
 html.pin .gal{height:280vh;height:280svh}
 html.pin .gal-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;padding:0 0 100px;align-content:end;gap:0}
 @media (min-width:900px){html.pin .gal-stage{padding-bottom:36px}}
 html.pin .gal-cab{position:absolute;left:0;right:0;top:calc(var(--head) + 14px);z-index:3;opacity:var(--h,0)}
 html.pin .gal-intro{display:grid;position:absolute;inset:0;z-index:2;place-content:center;justify-items:center;text-align:center;gap:10px;padding:0 var(--gut);pointer-events:none;
-  background:linear-gradient(180deg,rgba(12,36,23,.55),rgba(12,36,23,.25) 45%,rgba(12,36,23,.6));opacity:clamp(0,calc(1 - var(--q,0)*5),1)}
+  background:linear-gradient(180deg,rgba(20,92,43,.6),rgba(20,92,43,.3) 45%,rgba(20,92,43,.65));opacity:clamp(0,calc(1 - var(--q,0)*5),1)}
 html.pin .gal-intro .d{font-size:clamp(4rem,17vw,13rem)}
 html.pin .gal-intro p{font-weight:600;font-size:1.05rem;max-width:30ch}
 
@@ -309,7 +340,7 @@ dialog.lb::backdrop{background:rgba(6,18,11,.94)}
 
 /* Proceso: tarjetas que se apilan + anillo de avance */
 .pro{background:var(--pino);color:#fff;padding-bottom:clamp(56px,8vw,110px)}
-.pro .eyebrow{color:var(--naranja)}
+.pro .eyebrow{color:#fff;opacity:.9}
 .pro-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:30px}
 .pro-cab h2.d{font-size:clamp(2.6rem,6vw,4.6rem)}
 .anillo{display:none}
@@ -318,13 +349,16 @@ dialog.lb::backdrop{background:rgba(6,18,11,.94)}
 .paso:last-child{margin-bottom:0}
 .paso-in{position:relative;height:100%;border-radius:24px;padding:clamp(22px,4vw,46px);overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:0 -20px 44px -28px rgba(0,0,0,.75);transform-origin:50% 0;scale:calc(1 - var(--bajo,0)*.04)}
 .p1 .paso-in{background:var(--papel);color:var(--tinta)}
-.p2 .paso-in{background:var(--verde);color:#fff}
-.p3 .paso-in{background:var(--naranja);color:var(--pino)}
+.p2 .paso-in{background:var(--lima);color:var(--tinta)}
+.p3 .paso-in{background:var(--naranja);color:var(--tinta)}
 .p4 .paso-in{background:var(--blanco);color:var(--tinta)}
 .paso-ico{position:absolute;left:clamp(22px,4vw,46px);top:clamp(22px,4vw,46px);width:54px;height:54px;translate:0 calc(var(--par,0)*-26px)}
 .paso-ico svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
 .paso-n{position:absolute;right:clamp(14px,3vw,38px);top:clamp(4px,1.4vw,16px);font-family:var(--display);font-stretch:62%;font-weight:800;font-size:clamp(7.5rem,17vw,13rem);line-height:.86;opacity:.15;translate:0 calc(var(--par,0)*70px)}
 .paso-n::before{content:attr(data-n)}
+.paso-tec{position:absolute;right:4%;bottom:0;height:78%;width:auto;translate:0 calc(var(--par,0)*30%);filter:drop-shadow(0 12px 16px rgba(0,0,0,.25))}
+.p4 .paso-txt{max-width:60%}
+@media (min-width:900px){.paso-tec{height:88%;right:6%}.p4 .paso-txt{max-width:62%}}
 .paso-txt{position:relative;translate:0 calc(var(--par,0)*34px)}
 .paso-txt b{display:block;font-size:.72rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;margin-bottom:10px;opacity:.75}
 .paso-txt h3{font-size:clamp(2.3rem,4.6vw,3.7rem)}
@@ -334,54 +368,45 @@ dialog.lb::backdrop{background:rgba(6,18,11,.94)}
   .pro-cab{position:sticky;top:21svh}
   .anillo{display:block;position:relative;width:128px;height:128px;margin-top:38px}
   .anillo svg{width:100%;height:100%;rotate:-90deg}
-  .anillo circle{fill:none;stroke:rgba(255,255,255,.16);stroke-width:5}
-  .anillo .av{stroke:var(--naranja);stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:calc(100 - 100*var(--st,.25));transition:stroke-dashoffset .5s cubic-bezier(.2,.7,.2,1)}
+  .anillo circle{fill:none;stroke:rgba(255,255,255,.25);stroke-width:5}
+  .anillo .av{stroke:#fff;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:calc(100 - 100*var(--st,.25));transition:stroke-dashoffset .5s cubic-bezier(.2,.7,.2,1)}
   .anillo b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--display);font-stretch:62%;font-weight:800;font-size:2.7rem}
   .paso{top:calc(var(--head) + 8svh + var(--i)*20px);height:min(56svh,430px);margin-bottom:18svh}
 }
 
 /* Cotizar */
-.cot{background:var(--verde);color:#fff}
+.cot{background:var(--papel);color:var(--tinta)}
 .cot-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:36px}
 .cot h2.d{font-size:clamp(2.6rem,6.4vw,5rem)}
-.cot .txt{font-size:1.1rem;max-width:36ch;margin-top:16px;font-weight:500}
+.cot .txt{font-size:1.1rem;max-width:36ch;margin-top:16px;font-weight:500;color:var(--gris)}
+.cot .btn-linea{color:var(--pino)}
 .cot-acc{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;margin-top:26px}
 .cot-fig{margin:30px 0 0;width:100%;max-width:540px;border-radius:22px;overflow:hidden;background:var(--pino);box-shadow:0 18px 40px -22px rgba(6,18,11,.7)}
 .cot-esc{position:relative;aspect-ratio:1024/720;overflow:hidden;background:radial-gradient(120% 95% at 74% 100%,#2c9a52 0%,#1d6f3a 46%,#114526 100%)}
-.cot-halo{position:absolute;right:2%;bottom:0;width:52%;aspect-ratio:1/1.08;border-radius:999px 999px 0 0;background:rgba(255,255,255,.15);transform-origin:50% 100%;scale:calc(1.3 - var(--c,1)*.3)}
+.cot-halo{position:absolute;right:4%;bottom:0;width:60%;aspect-ratio:1/1.08;border-radius:999px 999px 0 0;background:rgba(255,255,255,.15);transform-origin:50% 100%;scale:calc(1.3 - var(--c,1)*.3)}
 .cot-sello{position:absolute;left:3%;top:9%;width:47%;height:auto;translate:0 calc((1 - var(--c,1))*34%);rotate:calc((1 - var(--c,1))*-12deg)}
-.cot-tec{position:absolute;right:0;bottom:0;width:112%;max-width:none;height:auto;clip-path:polygon(67% 0,100% 0,100% 100%,57% 100%,57% 56%,67% 50%);transform-origin:80% 100%;translate:0 calc((1 - var(--c,1))*16%);scale:calc(.92 + var(--c,1)*.1)}
-.cot-base{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 14px;padding:13px 16px;background:var(--naranja);color:var(--pino);font-family:var(--display);font-stretch:62%;font-weight:800;text-transform:uppercase;letter-spacing:.01em;font-size:1.18rem;line-height:1.05;text-align:center;position:relative}
-.cot-base span+span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--pino);margin-right:14px;vertical-align:.18em}
+.cot-tec{position:absolute;right:2%;bottom:0;height:92%;width:auto;max-width:none;transform-origin:60% 100%;translate:0 calc((1 - var(--c,1))*14%);scale:calc(.94 + var(--c,1)*.06);filter:drop-shadow(0 14px 18px rgba(0,0,0,.35))}
+.cot-base{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 14px;padding:13px 16px;background:var(--naranja);color:var(--tinta);font-family:var(--display);font-stretch:62%;font-weight:800;text-transform:uppercase;letter-spacing:.01em;font-size:1.18rem;line-height:1.05;text-align:center;position:relative}
+.cot-base span+span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--tinta);margin-right:14px;vertical-align:.18em}
 @media (max-width:560px){.cot-base{flex-direction:column;gap:3px;font-size:1.08rem}.cot-base span+span::before{display:none}}
-.cot .cot-acc .btn-wa{background:#fff;color:var(--wa)}
-.cot .cot-acc .btn-wa:hover{background:var(--papel)}
-.form{background:var(--blanco);color:var(--tinta);border-radius:22px;padding:26px 22px;display:grid;gap:16px;align-content:start}
-.form h3{font-size:2rem}
-.campo{display:grid;gap:6px}
-.campo label{font-size:.82rem;font-weight:700}
-.campo input,.campo select{font:inherit;font-size:1rem;min-height:50px;padding:0 14px;border:1.5px solid var(--linea);border-radius:10px;background:var(--papel);color:var(--tinta);width:100%}
-.campo input:focus,.campo select:focus{outline:none;border-color:var(--verde);box-shadow:0 0 0 3px rgba(27,122,60,.22)}
-.dos-col{display:grid;gap:16px}
-.form .btn{width:100%}
-.form .nota{font-size:.8rem;color:var(--gris)}
 @media (min-width:900px){
-  .cot-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:64px;align-items:start}
-  .form{padding:38px 36px}
-  /* el formulario acompaña al lector y termina al lado del técnico */
-  .form{position:sticky;bottom:24px;align-self:end}
-  .dos-col{grid-template-columns:1fr 1fr}
+  .cot-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}
+  .cot-fig{margin:0;justify-self:end}
 }
 
-.pie{background:var(--pino);color:rgba(255,255,255,.75);font-size:.85rem;padding:26px 0 96px;text-align:center}
-@media (min-width:900px){.pie{padding-bottom:26px}}
+.pie{background:var(--hondo);color:rgba(255,255,255,.85);font-size:.85rem;padding:26px 0 30px;text-align:center}
+@media (max-width:899px){.pie{padding-bottom:150px}}
 
-/* Barra de contacto en celular */
-.barra{position:fixed;inset:auto 0 0 0;z-index:55;display:grid;grid-template-columns:1.8fr 1fr;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--pino);translate:0 110%;transition:translate .35s cubic-bezier(.2,.7,.2,1)}
-.barra.show{translate:0 0}
-.barra .btn{min-height:50px;font-size:.9rem;padding:0 .6em;white-space:nowrap}
-.barra .btn-linea{color:#fff}
-@media (min-width:900px){.barra{display:none}}
+/* Botones flotantes: WhatsApp siempre; llamar solo en celular */
+.flota{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));z-index:55;display:grid;gap:12px;justify-items:center;transition:opacity .3s ease,translate .3s ease}
+.flota:not(.show){opacity:0;translate:0 20px;pointer-events:none}
+.flota a{display:grid;place-items:center;width:60px;height:60px;border-radius:50%;color:#fff;text-decoration:none;box-shadow:0 0 0 3px #fff,0 12px 26px -8px rgba(0,0,0,.55);transition:transform .2s ease}
+.flota a:hover{transform:scale(1.07)}
+.flota svg{width:32px;height:32px}
+.flota .f-wa{background:#25d366}
+.flota .f-tel{background:var(--naranja);width:52px;height:52px}
+.flota .f-tel svg{width:24px;height:24px}
+@media (min-width:900px){.flota{right:28px;bottom:28px}.flota a.f-wa{width:66px;height:66px}}
 
 /* Entradas suaves */
 html.js .rv{opacity:0;translate:0 24px;transition:opacity .7s cubic-bezier(.2,.7,.2,1),translate .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
@@ -396,34 +421,26 @@ html.js .rv.in{opacity:1;translate:0 0}
   html.js .rv,html.js .pests li .rv{opacity:1!important;translate:none!important;transition:none}
   .h-title .t1,.h-title .t2,.h-title .t3,.h-fg{animation:none}
   .lead .w{opacity:1!important;color:inherit!important}
-  .btn,.pest img,.flecha::after,.barra{transition:none}
+  .btn,.flecha::after,.flota{transition:none}
   html.js .arco{scale:1!important;opacity:1!important;transition:none}
   html.js .arco>img{translate:-56% 0!important;transition:none}
   html.js .arco-tipos li{scale:1!important;opacity:1!important;transition:none}
   html.js .arco-linea path{stroke-dashoffset:0!important;transition:none}
   .paso{position:relative!important;top:auto!important;height:auto!important;min-height:260px;margin-bottom:16px!important}
   .pro-cab{position:static!important}
-  .sello-flechas{animation:none!important}
+  .sello-flechas,.pl-comp .pl-aro,.pl-comp .pl-bicho{animation:none!important}
+  html.js .pl-tec,html.js .pl-sol,html.js .pl-bicho,html.js .pl-chip{opacity:1!important;scale:1!important;translate:none!important;transition:none!important}
   html.js .opi-tilt>img,html.js .opi-fig .chip{clip-path:none!important;opacity:1!important;scale:1!important;transition:none!important;animation:none!important}
   html.js .ben-base,html.js .ben-ic{scale:1!important;opacity:1!important;translate:none!important;rotate:none!important;transition:none!important;animation:none!important}
   .hero{height:auto!important}
   .stage{position:relative!important}
 }
-@media (min-width:900px) and (max-height:820px){.form{padding:26px 30px;gap:11px}.form h3{font-size:1.7rem}.campo{gap:4px}.campo input,.campo select{min-height:42px}}
-@media (min-width:900px){.form.alto{position:relative;bottom:auto}}
-@media (min-width:900px) and (max-height:820px){.opi-res{position:static}}
 </style>
 </head>
 <body>
 
 <header class="top" id="top">
   <a class="marca" href="#inicio" aria-label="FumiPlus, inicio"><img src="img/logo-300.webp" width="300" height="96" alt="FumiPlus, on time pest control"></a>
-  <div class="top-acc">
-    <a class="btn btn-wa" href="https://wa.me/528120036727?text=%C2%A1Hola!%20Necesito%20una%20cotizaci%C3%B3n%20para%20un%20servicio%20de%20fumigaci%C3%B3n.%20%C2%BFPodr%C3%ADan%20ayudarme%3F" data-contacto="whatsapp" data-lugar="encabezado">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>
-      Cotizar
-    </a>
-  </div>
 </header>
 
 <main>
@@ -438,7 +455,7 @@ html.js .rv.in{opacity:1;translate:0 0}
         sizes="(min-width: 900px) 102vw, 80vw"
         alt="Unidad de FumiPlus estacionada en una colonia de Monterrey">
     </div>
-    <h1 class="h-title d"><span class="t1">Fumigación</span> <span class="t2">en Monterrey</span> <span class="t3">para casas y negocios</span></h1>
+    <h1 class="h-title d"><span class="t1">Fumigación</span> <span class="t2">en Monterrey</span> <span class="t3">para negocios e industria</span></h1>
     <div class="h-fg"><img width="1024" height="672" decoding="async"
       src="img/tecnico-1024.webp"
       srcset="img/tecnico-480.webp 480w, img/tecnico-768.webp 768w, img/tecnico-1024.webp 1024w"
@@ -454,7 +471,7 @@ html.js .rv.in{opacity:1;translate:0 0}
           <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>
           Cotiza por WhatsApp
         </a>
-        <a class="tel" href="tel:+528120036727" data-contacto="llamada" data-lugar="portada">o llama al <span>81 2003 6727</span></a>
+        <a class="btn btn-linea solo-cel" href="tel:+528120036727" data-contacto="llamada" data-lugar="portada"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tel"/></svg>Llamar</a>
       </div>
       <ul class="proof">
         <li><img src="img/iso-160.webp" width="160" height="160" alt="" loading="lazy">ISO 9001:2015</li>
@@ -473,16 +490,16 @@ html.js .rv.in{opacity:1;translate:0 0}
         <p class="eyebrow rv">Por qué confiar</p>
         <p class="veinte d rv" aria-hidden="true"><small>+</small><span id="veinte">20</span></p>
         <h2 class="d rv">Más de 20 años de experiencia en control de plagas</h2>
-        <p class="txt rv">Atendemos casas, comercios e industria en Monterrey y el área metropolitana, con técnicos certificados y procedimientos con apego a normatividad.</p>
+        <p class="txt rv">Atendemos comercios, industria y hogares en Monterrey y el área metropolitana, con técnicos certificados y procedimientos con apego a normatividad.</p>
         <p class="iso rv"><img src="img/iso-160.webp" width="160" height="160" loading="lazy" alt="">Sello ISO 9001:2015</p>
       </div>
       <div class="arco-caja" id="arcoCaja">
         <div class="arco" id="arco">
           <svg class="arco-linea" viewBox="0 0 100 60" aria-hidden="true"><path pathLength="1" d="M21 41 Q50 0 79 41"/></svg>
           <ul class="arco-tipos" aria-label="Dónde trabajamos">
-            <li class="t1" style="--i:0"><span class="ico"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 23 24 8l17 15"/><path d="M12 20v20h24V20"/><path class="ac" d="M20.500 40V29h7v11"/><path d="M32 13V9h4v7.500"/></svg></span><b>Casas</b></li>
-            <li class="t2" style="--i:1"><span class="ico"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 19 11 9h26l3 10"/><path class="ac" d="M8 19a4 4 0 0 0 8 0 4 4 0 0 0 8 0 4 4 0 0 0 8 0 4 4 0 0 0 8 0"/><path d="M11 24v16h26V24"/><path d="M27.500 40V30h6v10"/><path d="M15 29.500h8v6h-8z"/></svg></span><b>Negocios</b></li>
-            <li class="t3" style="--i:2"><span class="ico"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 40V23l10-7v7l10-7v7l10-7v7h8v17z"/><path class="ac" d="M12 40v-9h10v9M12 34h10"/><path d="M28 30h4M36 30h3"/><path d="M38 23V8h4v15"/></svg></span><b>Naves industriales</b></li>
+            <li class="t1" style="--i:0"><span class="ico"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 19 11 9h26l3 10"/><path class="ac" d="M8 19a4 4 0 0 0 8 0 4 4 0 0 0 8 0 4 4 0 0 0 8 0 4 4 0 0 0 8 0"/><path d="M11 24v16h26V24"/><path d="M27.500 40V30h6v10"/><path d="M15 29.500h8v6h-8z"/></svg></span><b>Negocios</b></li>
+            <li class="t2" style="--i:1"><span class="ico"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 40V23l10-7v7l10-7v7l10-7v7h8v17z"/><path class="ac" d="M12 40v-9h10v9M12 34h10"/><path d="M28 30h4M36 30h3"/><path d="M38 23V8h4v15"/></svg></span><b>Naves industriales</b></li>
+            <li class="t3" style="--i:2"><span class="ico"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 23 24 8l17 15"/><path d="M12 20v20h24V20"/><path class="ac" d="M20.500 40V29h7v11"/><path d="M32 13V9h4v7.500"/></svg></span><b>Casas</b></li>
           </ul>
           <img src="img/tecnicos-1024.webp"
             srcset="img/tecnicos-560.webp 560w, img/tecnicos-768.webp 768w, img/tecnicos-1024.webp 1024w"
@@ -506,15 +523,30 @@ html.js .rv.in{opacity:1;translate:0 0}
   </div>
 </section>
 
-<!-- TESTIMONIOS -->
-<section class="sec oscuro" id="opiniones">
-  <div class="wrap opi-grid">
-    <div class="opi-res">
-      <p class="eyebrow rv">Lo que opinan nuestros clientes</p>
-      <h2 class="d exc rv">Excelente</h2>
-      <p class="stars rv" role="img" aria-label="Cinco estrellas">★★★★★</p>
-      <p class="rv">A base de 70 reseñas en Google</p>
-      <p class="mejor rv">La empresa mejor calificada de fumigación en NL</p>
+<!-- OPINIONES (formato de reseñas de Google, sin enlaces externos) -->
+<section class="sec oscuro opi" id="opiniones">
+  <div class="wrap">
+    <div class="opi-cab">
+      <div>
+        <p class="eyebrow rv">Lo que opinan nuestros clientes</p>
+        <h2 class="d rv">La empresa mejor calificada de fumigación en NL</h2>
+      </div>
+      <div class="g-res rv">
+        <svg class="g-logo g-logo-xl" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+        <div><b>Excelente</b><span class="g-est" role="img" aria-label="Calificación de 5 estrellas">★★★★★</span><small>A base de 70 reseñas en Google</small></div>
+      </div>
+    </div>
+    <div class="g-carr rv" id="gCarr">
+      <ul class="g-lista" id="gLista" aria-label="Reseñas de clientes en Google">
+        <li class="g-card"><div class="g-top"><span class="g-av" style="background:#c2185b" aria-hidden="true">A</span><span class="g-quien"><b>Ani R.</b><small>Reseña de Google</small></span><svg class="g-logo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg></div><span class="g-est" role="img" aria-label="5 de 5 estrellas">★★★★★</span><p>Es la primera vez que contratamos el servicio y muy puntuales, explican todo y muy atentos, garantizando eficacia en el servicio</p></li>
+        <li class="g-card"><div class="g-top"><span class="g-av" style="background:#5e35b1" aria-hidden="true">S</span><span class="g-quien"><b>Santiago Ruiz Amaya</b><small>Reseña de Google</small></span><svg class="g-logo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg></div><span class="g-est" role="img" aria-label="5 de 5 estrellas">★★★★★</span><p>Servicio rapido y atencion impecable. Recomendado.</p></li>
+        <li class="g-card"><div class="g-top"><span class="g-av" style="background:#00897b" aria-hidden="true">U</span><span class="g-quien"><b>Uriel Montero P</b><small>Reseña de Google</small></span><svg class="g-logo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg></div><span class="g-est" role="img" aria-label="5 de 5 estrellas">★★★★★</span><p>Atendio bien las dudas y/o sugerencias que me surgieron, acordonando bien el area a fumigar</p></li>
+        <li class="g-card"><div class="g-top"><span class="g-av" style="background:#ef6c00" aria-hidden="true">L</span><span class="g-quien"><b>Lulu Pagola</b><small>Reseña de Google</small></span><svg class="g-logo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg></div><span class="g-est" role="img" aria-label="5 de 5 estrellas">★★★★★</span><p>Súper buen servicio. Lo recomiendo ampliamente</p></li>
+        <li class="g-card"><div class="g-top"><span class="g-av" style="background:#1e88e5" aria-hidden="true">S</span><span class="g-quien"><b>Sonia Serrato</b><small>Reseña de Google</small></span><svg class="g-logo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg></div><span class="g-est" role="img" aria-label="5 de 5 estrellas">★★★★★</span><p>Todo bien recomendado</p></li>
+      </ul>
+      <div class="g-nav"><button type="button" id="gPrev" aria-label="Reseñas anteriores">←</button><button type="button" id="gNext" aria-label="Más reseñas">→</button></div>
+    </div>
+    <div class="opi-grid">
       <figure class="opi-fig" id="opiFig">
         <div class="opi-tilt">
           <img src="img/tecnico-satisfecho-800.webp" srcset="img/tecnico-satisfecho-520.webp 520w, img/tecnico-satisfecho-800.webp 800w" sizes="(min-width: 900px) 420px, 92vw" width="800" height="640" loading="lazy" alt="Técnico de FumiPlus con el pulgar arriba junto a la unidad de servicio">
@@ -523,15 +555,10 @@ html.js .rv.in{opacity:1;translate:0 0}
           <span class="chip ch3" style="--i:2;--z:1.1">“Servicio rápido y atención impecable.”</span>
         </div>
       </figure>
-      <p class="opi-nota rv">Los productos que usamos para fumigar son <b>biodegradables y orgánicos</b>, y estamos <b>certificados por COFEPRIS</b>.</p>
+      <div class="opi-txt">
+        <p class="opi-nota rv">Los productos que usamos para fumigar son <b>biodegradables y orgánicos</b>, y estamos <b>certificados por COFEPRIS</b>.</p>
+      </div>
     </div>
-    <ul class="citas">
-      <li class="rv"><blockquote>Es la primera vez que contratamos el servicio y muy puntuales, explican todo y muy atentos, garantizando eficacia en el servicio</blockquote><cite>Ani R.</cite></li>
-      <li class="rv"><blockquote>Servicio rapido y atencion impecable. Recomendado.</blockquote><cite>Santiago Ruiz Amaya</cite></li>
-      <li class="rv"><blockquote>Atendio bien las dudas y/o sugerencias que me surgieron, acordonando bien el area a fumigar</blockquote><cite>Uriel Montero P</cite></li>
-      <li class="rv"><blockquote>Súper buen servicio. Lo recomiendo ampliamente</blockquote><cite>Lulu Pagola</cite></li>
-      <li class="rv"><blockquote>Todo bien recomendado</blockquote><cite>Sonia Serrato</cite></li>
-    </ul>
   </div>
 </section>
 
@@ -543,31 +570,41 @@ html.js .rv.in{opacity:1;translate:0 0}
         <p class="eyebrow rv">Control de plagas en Monterrey</p>
         <h2 class="d rv">¿Con qué plaga tienes problemas?</h2>
       </div>
+      <figure class="pl-comp" id="plComp">
+        <span class="pl-sol" aria-hidden="true"></span>
+        <span class="pl-aro" aria-hidden="true"></span>
+        <span class="pl-bicho" style="--x:4%;--y:20%;--i:0" aria-hidden="true"><img src="img/plaga-1.webp" width="150" height="150" loading="lazy" alt=""></span>
+        <span class="pl-bicho" style="--x:16%;--y:52%;--i:1" aria-hidden="true"><img src="img/plaga-2.webp" width="150" height="150" loading="lazy" alt=""></span>
+        <span class="pl-bicho" style="--x:30%;--y:6%;--i:2" aria-hidden="true"><img src="img/plaga-5.webp" width="150" height="150" loading="lazy" alt=""></span>
+        <span class="pl-bicho" style="--x:2%;--y:78%;--i:3" aria-hidden="true"><img src="img/plaga-4.webp" width="150" height="150" loading="lazy" alt=""></span>
+        <img class="pl-tec" src="img/recorte-rocia-600.webp" srcset="img/recorte-rocia-600.webp 284w, img/recorte-rocia-1000.webp 472w" sizes="(min-width: 900px) 230px, 170px" width="284" height="600" loading="lazy" alt="Técnico de FumiPlus aplicando tratamiento con aspersor">
+        <figcaption class="pl-chip">Productos biodegradables</figcaption>
+      </figure>
     </div>
     <ul class="pests">
-      <li><a class="pest rv" href="https://wa.me/528120036727" data-wa="¡Hola! Tengo un problema de cucarachas y necesito una cotización de fumigación." data-contacto="whatsapp" data-lugar="plaga-cucarachas">
+      <li><div class="pest rv">
         <img src="img/plaga-1.webp" width="150" height="150" loading="lazy" alt="">
-        <h3 class="d">Cucarachas</h3><p>Transmiten bacterias y contaminan alimentos, superficies y áreas de preparación.</p><span class="flecha">Cotizar</span></a></li>
-      <li><a class="pest rv" href="https://wa.me/528120036727" data-wa="¡Hola! Tengo un problema de moscas y necesito una cotización de fumigación." data-contacto="whatsapp" data-lugar="plaga-moscas">
+        <h3 class="d">Cucarachas</h3><p>Transmiten bacterias y contaminan alimentos, superficies y áreas de preparación.</p></div></li>
+      <li><div class="pest rv">
         <img src="img/plaga-2.webp" width="150" height="150" loading="lazy" alt="">
-        <h3 class="d">Moscas</h3><p>Transportan bacterias y afectan la limpieza de cualquier espacio.</p><span class="flecha">Cotizar</span></a></li>
-      <li><a class="pest rv" href="https://wa.me/528120036727" data-wa="¡Hola! Tengo un problema de zancudos y necesito una cotización de fumigación." data-contacto="whatsapp" data-lugar="plaga-zancudos">
+        <h3 class="d">Moscas</h3><p>Transportan bacterias y afectan la limpieza de cualquier espacio.</p></div></li>
+      <li><div class="pest rv">
         <img src="img/plaga-3.webp" width="150" height="150" loading="lazy" alt="">
-        <h3 class="d">Zancudos</h3><p>Sus picaduras generan molestias y pueden representar riesgos sanitarios.</p><span class="flecha">Cotizar</span></a></li>
-      <li><a class="pest rv" href="https://wa.me/528120036727" data-wa="¡Hola! Tengo un problema de chinches y necesito una cotización de fumigación." data-contacto="whatsapp" data-lugar="plaga-chinches">
+        <h3 class="d">Zancudos</h3><p>Sus picaduras generan molestias y pueden representar riesgos sanitarios.</p></div></li>
+      <li><div class="pest rv">
         <img src="img/plaga-4.webp" width="150" height="150" loading="lazy" alt="">
-        <h3 class="d">Chinches</h3><p>Afectan el descanso y provocan irritación constante en la piel.</p><span class="flecha">Cotizar</span></a></li>
-      <li><a class="pest rv" href="https://wa.me/528120036727" data-wa="¡Hola! Tengo un problema de roedores y necesito una cotización de fumigación." data-contacto="whatsapp" data-lugar="plaga-roedores">
+        <h3 class="d">Chinches</h3><p>Afectan el descanso y provocan irritación constante en la piel.</p></div></li>
+      <li><div class="pest rv">
         <img src="img/plaga-5.webp" width="150" height="150" loading="lazy" alt="">
-        <h3 class="d">Roedores</h3><p>Dañan instalaciones y contaminan áreas de trabajo y vivienda.</p><span class="flecha">Cotizar</span></a></li>
-      <li><a class="pest rv" href="https://wa.me/528120036727" data-wa="¡Hola! Tengo un problema de pulgas y necesito una cotización de fumigación." data-contacto="whatsapp" data-lugar="plaga-pulgas">
+        <h3 class="d">Roedores</h3><p>Dañan instalaciones y contaminan áreas de trabajo y vivienda.</p></div></li>
+      <li><div class="pest rv">
         <img src="img/plaga-6.webp" width="150" height="150" loading="lazy" alt="">
-        <h3 class="d">Pulgas</h3><p>Generan picazón, molestias en mascotas y pueden infestar rápidamente una propiedad.</p><span class="flecha">Cotizar</span></a></li>
-      <li><a class="pest rv" href="https://wa.me/528120036727" data-wa="¡Hola! Tengo un problema de garrapatas y necesito una cotización de fumigación." data-contacto="whatsapp" data-lugar="plaga-garrapatas">
+        <h3 class="d">Pulgas</h3><p>Generan picazón, molestias en mascotas y pueden infestar rápidamente una propiedad.</p></div></li>
+      <li><div class="pest rv">
         <img src="img/plaga-7.webp" width="150" height="150" loading="lazy" alt="">
-        <h3 class="d">Garrapatas</h3><p>Representan un riesgo para mascotas y personas debido a las enfermedades que pueden transmitir.</p><span class="flecha">Cotizar</span></a></li>
-      <li><a class="pest otra rv" href="https://wa.me/528120036727" data-wa="¡Hola! Tengo un problema de plagas y necesito una cotización de fumigación." data-contacto="whatsapp" data-lugar="plaga-otra">
-        <h3 class="d">¿Otra plaga?</h3><p>Cuéntanos cuál es y en qué zona estás.</p><span class="flecha">Escribir por WhatsApp</span></a></li>
+        <h3 class="d">Garrapatas</h3><p>Representan un riesgo para mascotas y personas debido a las enfermedades que pueden transmitir.</p></div></li>
+      <li><div class="pest otra rv">
+        <h3 class="d">¿Otra plaga?</h3><p>Cuéntanos cuál es y en qué zona estás, y te decimos cómo atenderla.</p></div></li>
     </ul>
 
     <div class="svcs" id="servicios">
@@ -577,35 +614,32 @@ html.js .rv.in{opacity:1;translate:0 0}
       </div>
       <article class="svc a" style="--n:0">
         <div class="svc-fotos">
-          <img class="g" src="img/residencial-mascota-1024.webp" srcset="img/residencial-mascota-560.webp 560w, img/residencial-mascota-768.webp 768w, img/residencial-mascota-1024.webp 1024w" sizes="(min-width: 900px) 520px, 92vw" width="1024" height="1024" loading="lazy" alt="Técnico de FumiPlus atendiendo a una clienta en la puerta de su casa, con su perro junto a ellos">
+          <img class="g" src="img/comercial-768.webp" srcset="img/comercial-560.webp 560w, img/comercial-768.webp 768w" sizes="(min-width: 900px) 520px, 92vw" width="768" height="768" loading="lazy" alt="Técnico de FumiPlus en un servicio comercial">
         </div>
         <div class="svc-txt">
           <p class="num">01 / 03</p>
-          <h3 class="d">Fumigación Residencial</h3>
-          <p>Para casas, departamentos y condominios.</p>
-          <a class="flecha" href="https://wa.me/528120036727" data-wa="¡Hola! Necesito una cotización de fumigación residencial." data-contacto="whatsapp" data-lugar="servicio-residencial">Cotizar fumigación residencial</a>
+          <h3 class="d">Fumigación Comercial</h3>
+          <p>Para restaurantes, oficinas, locales, hoteles y escuelas.</p>
         </div>
       </article>
       <article class="svc b" style="--n:1">
         <div class="svc-fotos">
-          <img class="g" src="img/comercial-768.webp" srcset="img/comercial-560.webp 560w, img/comercial-768.webp 768w" sizes="(min-width: 900px) 520px, 92vw" width="768" height="768" loading="lazy" alt="Técnico de FumiPlus en un servicio comercial">
+          <img class="g" src="img/industrial-768.webp" srcset="img/industrial-560.webp 560w, img/industrial-768.webp 768w" sizes="(min-width: 900px) 520px, 92vw" width="768" height="768" loading="lazy" alt="Técnicos de FumiPlus en un servicio industrial">
         </div>
         <div class="svc-txt">
           <p class="num">02 / 03</p>
-          <h3 class="d">Fumigación Comercial</h3>
-          <p>Para restaurantes, oficinas, locales, hoteles y escuelas.</p>
-          <a class="flecha" href="https://wa.me/528120036727" data-wa="¡Hola! Necesito una cotización de fumigación comercial." data-contacto="whatsapp" data-lugar="servicio-comercial">Cotizar fumigación comercial</a>
+          <h3 class="d">Fumigación Industrial</h3>
+          <p>Para bodegas, plantas, transporte e industria alimentaria.</p>
         </div>
       </article>
       <article class="svc c" style="--n:2">
         <div class="svc-fotos">
-          <img class="g" src="img/industrial-768.webp" srcset="img/industrial-560.webp 560w, img/industrial-768.webp 768w" sizes="(min-width: 900px) 520px, 92vw" width="768" height="768" loading="lazy" alt="Técnicos de FumiPlus en un servicio industrial">
+          <img class="g" src="img/residencial-mascota-1024.webp" srcset="img/residencial-mascota-560.webp 560w, img/residencial-mascota-768.webp 768w, img/residencial-mascota-1024.webp 1024w" sizes="(min-width: 900px) 520px, 92vw" width="1024" height="1024" loading="lazy" alt="Técnico de FumiPlus atendiendo a una clienta en la puerta de su casa, con su perro junto a ellos">
         </div>
         <div class="svc-txt">
           <p class="num">03 / 03</p>
-          <h3 class="d">Fumigación Industrial</h3>
-          <p>Para bodegas, plantas, transporte e industria alimentaria.</p>
-          <a class="flecha" href="https://wa.me/528120036727" data-wa="¡Hola! Necesito una cotización de fumigación industrial." data-contacto="whatsapp" data-lugar="servicio-industrial">Cotizar fumigación industrial</a>
+          <h3 class="d">Fumigación Residencial</h3>
+          <p>Para casas, departamentos y condominios.</p>
         </div>
       </article>
     </div>
@@ -620,7 +654,7 @@ html.js .rv.in{opacity:1;translate:0 0}
     </div>
     <div class="gal-intro" aria-hidden="true">
       <p class="d">Así<br>trabajamos</p>
-      <p>Trabajo real en casas, comercios e industria</p>
+      <p>Trabajo real en comercios, industria y hogares</p>
     </div>
     <div class="gal-grid" id="galGrid"></div>
   </div>
@@ -644,7 +678,7 @@ html.js .rv.in{opacity:1;translate:0 0}
         <li class="rv">Técnicos certificados</li>
         <li class="rv">Productos biodegradables</li>
         <li class="rv">Opciones amigables para niños y mascotas</li>
-        <li class="rv">Atención residencial, comercial e industrial</li>
+        <li class="rv">Atención comercial, industrial y residencial</li>
         <li class="rv">Servicio en Monterrey y área metropolitana</li>
         <li class="rv">Procedimientos con apego a normatividad</li>
       </ul>
@@ -675,7 +709,7 @@ html.js .rv.in{opacity:1;translate:0 0}
       <li class="paso p1" style="--i:0"><div class="paso-in">
         <span class="paso-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.800 7L4 20l1.100-4.600A8 8 0 1 1 21 12Z"/><path d="M9 11h6M9 14h4"/></svg></span>
         <span class="paso-n" data-n="01" aria-hidden="true"></span>
-        <div class="paso-txt"><b>Paso 01</b><h3 class="d">Nos escribes</h3><p>Dinos por WhatsApp o por llamada qué plaga tienes y en qué zona estás.</p></div></div></li>
+        <div class="paso-txt"><b>Paso 01</b><h3 class="d">Nos escribes</h3><p>Dinos por WhatsApp qué plaga tienes y en qué zona estás.</p></div></div></li>
       <li class="paso p2" style="--i:1"><div class="paso-in">
         <span class="paso-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 3.500h6v3H9z"/><path d="M9 5H6v15.500h12V5h-3"/><path d="M9 11h6M9 14.500h6M9 18h3"/></svg></span>
         <span class="paso-n" data-n="02" aria-hidden="true"></span>
@@ -683,10 +717,11 @@ html.js .rv.in{opacity:1;translate:0 0}
       <li class="paso p3" style="--i:2"><div class="paso-in">
         <span class="paso-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16v14.500H4z"/><path d="M4 10.500h16M8 3.500V8M16 3.500V8"/><path d="m9 15.500 2 2 4-4.200"/></svg></span>
         <span class="paso-n" data-n="03" aria-hidden="true"></span>
-        <div class="paso-txt"><b>Paso 03</b><h3 class="d">Agendamos</h3><p>Acordamos día y hora para tu casa, comercio o industria.</p></div></div></li>
+        <div class="paso-txt"><b>Paso 03</b><h3 class="d">Agendamos</h3><p>Acordamos día y hora para tu negocio, industria o casa.</p></div></div></li>
       <li class="paso p4" style="--i:3"><div class="paso-in">
         <span class="paso-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7.500 3v5.500c0 4.500-3.100 8.200-7.500 9.500-4.400-1.300-7.500-5-7.500-9.500V6L12 3Z"/><path d="m8.800 12 2.300 2.300 4.200-4.500"/></svg></span>
         <span class="paso-n" data-n="04" aria-hidden="true"></span>
+        <img class="paso-tec" src="img/recorte-aplica-520.webp" srcset="img/recorte-aplica-520.webp 232w, img/recorte-aplica-900.webp 402w" sizes="(min-width: 900px) 200px, 130px" width="232" height="520" loading="lazy" alt="">
         <div class="paso-txt"><b>Paso 04</b><h3 class="d">Fumigamos</h3><p>Un técnico certificado aplica el tratamiento con productos biodegradables.</p></div></div></li>
     </ol>
   </div>
@@ -696,41 +731,26 @@ html.js .rv.in{opacity:1;translate:0 0}
 <section class="sec cot" id="cotizar">
   <div class="wrap cot-grid">
     <div>
-      <h2 class="d rv">¿Necesitas fumigar tu casa o negocio?</h2>
-      <p class="txt rv">Déjanos tus datos y recibe atención según tu zona, tipo de plaga y espacio.</p>
+      <h2 class="d rv">¿Necesitas fumigar tu negocio, industria o casa?</h2>
+      <p class="txt rv">Escríbenos qué plaga tienes y en qué zona estás. Te atendemos según tu tipo de espacio.</p>
       <div class="cot-acc rv">
         <a class="btn btn-wa" href="https://wa.me/528120036727?text=%C2%A1Hola!%20Necesito%20una%20cotizaci%C3%B3n%20para%20un%20servicio%20de%20fumigaci%C3%B3n.%20%C2%BFPodr%C3%ADan%20ayudarme%3F" data-contacto="whatsapp" data-lugar="cierre">
           <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>
           Cotiza por WhatsApp
         </a>
-        <a class="tel" href="tel:+528120036727" data-contacto="llamada" data-lugar="cierre">o llama al <span>81 2003 6727</span></a>
+        <a class="btn btn-linea solo-cel" href="tel:+528120036727" data-contacto="llamada" data-lugar="cierre"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tel"/></svg>Llamar</a>
       </div>
-      <figure class="cot-fig rv" id="cotFig">
-        <div class="cot-esc">
-          <span class="cot-halo" aria-hidden="true"></span>
-          <img class="cot-sello" src="img/express-768.webp" srcset="img/express-400.webp 400w, img/express-768.webp 768w" sizes="(min-width: 900px) 260px, 45vw" width="768" height="768" loading="lazy" alt="Servicio de fumigación express">
-          <img class="cot-tec" src="img/tecnico-1024.webp"
-            srcset="img/tecnico-480.webp 480w, img/tecnico-768.webp 768w, img/tecnico-1024.webp 1024w"
-            sizes="(min-width: 900px) 600px, 100vw" width="1024" height="672" loading="lazy" alt="Técnico de FumiPlus con uniforme y mascarilla">
-        </div>
-        <figcaption class="cot-base"><span>Técnicos certificados</span><span>Monterrey y área metropolitana</span></figcaption>
-      </figure>
     </div>
-    <form class="form rv" id="form" novalidate>
-      <h3 class="d">Cotiza tu servicio</h3>
-      <div class="campo"><label for="f-nombre">Nombre</label><input id="f-nombre" name="nombre" type="text" autocomplete="name" placeholder="Tu nombre" required></div>
-      <div class="dos-col">
-        <div class="campo"><label for="f-correo">Correo</label><input id="f-correo" name="correo" type="email" autocomplete="email" placeholder="tu@correo.com" required></div>
-        <div class="campo"><label for="f-tel">Teléfono</label><input id="f-tel" name="telefono" type="tel" autocomplete="tel" inputmode="tel" placeholder="812 000 0000" required></div>
+    <figure class="cot-fig rv" id="cotFig">
+      <div class="cot-esc">
+        <span class="cot-halo" aria-hidden="true"></span>
+        <img class="cot-sello" src="img/express-768.webp" srcset="img/express-400.webp 400w, img/express-768.webp 768w" sizes="(min-width: 900px) 260px, 45vw" width="768" height="768" loading="lazy" alt="Servicio de fumigación express">
+        <img class="cot-tec" src="img/recorte-pareja-600.webp"
+          srcset="img/recorte-pareja-600.webp 578w, img/recorte-pareja-960.webp 924w"
+          sizes="(min-width: 900px) 460px, 80vw" width="578" height="600" loading="lazy" alt="Dos técnicos de FumiPlus, uno saludando y otro con su equipo de aspersión">
       </div>
-      <div class="dos-col">
-        <div class="campo"><label for="f-servicio">Tipo de servicio</label><select id="f-servicio" name="servicio"><option>Residencial</option><option>Comercial</option><option>Industrial</option></select></div>
-        <div class="campo"><label for="f-plaga">Tipo de plaga</label><select id="f-plaga" name="plaga"><option>Cucarachas</option><option>Chinches</option><option>Ratas</option><option>Ácaros</option><option>Pulgas</option></select></div>
-      </div>
-      <div class="campo"><label for="f-ciudad">Ciudad</label><select id="f-ciudad" name="ciudad"><option>Monterrey</option><option>San Nicolás de los Garza</option><option>Guadalupe</option><option>Apodaca</option><option>San Pedro Garza García</option><option>General Escobedo</option><option>García</option><option>Santa Catarina</option><option>Juárez</option><option>Salinas Victoria</option><option>Santiago</option><option>Cadereyta Jiménez</option><option>El Carmen</option><option>Ciénega de Flores</option><option>Pesquería</option><option>General Zuazua</option><option>Abasolo</option><option>Agualeguas</option><option>Los Aldamas</option><option>Allende</option><option>Anáhuac</option><option>Aramberri</option><option>Bustamante</option><option>Cerralvo</option><option>China</option><option>Doctor Arroyo</option><option>Doctor Coss</option><option>Doctor González</option><option>Galeana</option><option>General Bravo</option><option>General Terán</option><option>General Treviño</option><option>General Zaragoza</option><option>Hidalgo</option><option>Iturbide</option><option>Lampazos de Naranjo</option><option>Linares</option><option>Los Herreras</option><option>Los Ramones</option><option>Mier y Noriega</option><option>Mina</option><option>Montemorelos</option><option>Parás</option><option>Rayones</option><option>Sabinas Hidalgo</option><option>Vallecillo</option><option>Villaldama</option></select></div>
-      <button class="btn btn-wa" type="submit">Cotizar</button>
-      <p class="nota" id="formNota" role="status">Al enviar se abre WhatsApp con tus datos listos para mandar.</p>
-    </form>
+      <figcaption class="cot-base"><span>Técnicos certificados</span><span>Monterrey y área metropolitana</span></figcaption>
+    </figure>
   </div>
 </section>
 
@@ -738,25 +758,20 @@ html.js .rv.in{opacity:1;translate:0 0}
 
 <footer class="pie">Copyright © 2026 FumiPlus Monterrey</footer>
 
-<nav class="barra" id="barra" aria-label="Contacto rápido">
-  <a class="btn btn-wa" href="https://wa.me/528120036727?text=%C2%A1Hola!%20Necesito%20una%20cotizaci%C3%B3n%20para%20un%20servicio%20de%20fumigaci%C3%B3n.%20%C2%BFPodr%C3%ADan%20ayudarme%3F" data-contacto="whatsapp" data-lugar="barra">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Cotiza por WhatsApp</a>
-  <a class="btn btn-linea" href="tel:+528120036727" data-contacto="llamada" data-lugar="barra">Llamar</a>
-</nav>
+<div class="flota" id="flota">
+  <a class="f-tel solo-cel" href="tel:+528120036727" data-contacto="llamada" data-lugar="flotante" aria-label="Llamar a FumiPlus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tel"/></svg></a>
+  <a class="f-wa" href="https://wa.me/528120036727?text=%C2%A1Hola!%20Necesito%20una%20cotizaci%C3%B3n%20para%20un%20servicio%20de%20fumigaci%C3%B3n.%20%C2%BFPodr%C3%ADan%20ayudarme%3F" data-contacto="whatsapp" data-lugar="flotante" aria-label="Escribir a FumiPlus por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg></a>
+</div>
 
 
 <script>
 (function(){
   'use strict';
   var $=function(s,c){return (c||document).querySelector(s)}, $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
-  var WA='https://wa.me/528120036727?text=';
   var UP='img/gal/';
   var reduce=matchMedia('(prefers-reduced-motion: reduce)');
   var desk=matchMedia('(min-width: 900px)');
   var clamp=function(v){return v<0?0:v>1?1:v};
-
-  /* Mensajes de WhatsApp por contexto */
-  $$('[data-wa]').forEach(function(a){a.href=WA+encodeURIComponent(a.getAttribute('data-wa'))});
 
   /* Medición: cada clic de contacto queda en dataLayer y se envía a gtag / fbq si están instalados */
   function medir(canal,lugar){
@@ -776,11 +791,13 @@ html.js .rv.in{opacity:1;translate:0 0}
     lead.innerHTML=lead.textContent.trim().split(/\s+/).map(function(w,i){return '<span class="w" style="--i:'+i+'">'+w+'</span>'}).join(' ');
   }
 
-  /* Galería: 32 fotos reales */
+  /* Galería: 40 fotos reales (comercial, industrial y al final residencial) */
   var fotos=[];
-  function serie(pref,n,nombre){for(var i=1;i<=n;i++)fotos.push({k:pref+'-'+i,cat:nombre,i:i,n:n})}
-  serie('R',13,'Fumigación residencial');serie('C',10,'Fumigación comercial');serie('I',9,'Fumigación industrial');
-  var FOCAL=11; /* foto que abre a pantalla completa */
+  function serie(pref,ids,nombre){ids.forEach(function(id,i){fotos.push({k:pref+'-'+id,cat:nombre,i:i+1,n:ids.length})})}
+  serie('C',[1,2,3,4,5,6,7,8,9,10,11,12,13],'Fumigación comercial');
+  serie('I',[1,2,3,4,5,8,9,10,11,12,13],'Fumigación industrial');
+  serie('R',[1,2,3,4,5,6,7,8,9,11,12,13,14,15,16,17],'Fumigación residencial');
+  var FOCAL=12; /* foto que abre a pantalla completa */
   fotos.splice(FOCAL,0,fotos.shift());
   var grid=$('#galGrid');
   grid.innerHTML=fotos.map(function(f,ix){
@@ -822,13 +839,12 @@ html.js .rv.in{opacity:1;translate:0 0}
   lb.addEventListener('touchend',function(e){ if(tx0===null)return; var d=e.changedTouches[0].clientX-tx0; if(Math.abs(d)>50) ver(cur+(d<0?1:-1)); tx0=null },{passive:true});
 
   /* Scroll: un solo ciclo por cuadro */
-  var top=$('#top'), heroBtn=$('[data-lugar="portada"]'), barra=$('#barra'), hero=$('#inicio'), cot=$('#cotizar'), tick=false, cotVisible=false;
+  var top=$('#top'), flota=$('#flota'), hero=$('#inicio'), tick=false;
   function actualizar(){
     tick=false;
     var y=window.scrollY, vh=window.innerHeight;
     top.classList.toggle('solid',y>24);
-    top.classList.toggle('cta',heroBtn.getBoundingClientRect().bottom<top.offsetHeight);
-    barra.classList.toggle('show',y>vh*.75&&!cotVisible);
+    flota.classList.toggle('show',y>vh*.55);
     if(!reduce.matches){
       var hh=hero.offsetHeight;
       if(y<hh+50){
@@ -880,11 +896,11 @@ html.js .rv.in{opacity:1;translate:0 0}
     rv.forEach(function(el){io.observe(el)});
     var v=$('#veinte');
     new IntersectionObserver(function(en,o){ if(!en[0].isIntersecting)return; o.disconnect(); var t0=null; (function paso(ts){ if(t0===null)t0=ts; var k=clamp((ts-t0)/900); v.textContent=Math.round(1+19*(1-Math.pow(1-k,3))); if(k<1)requestAnimationFrame(paso) })(performance.now()) },{threshold:.6}).observe(v);
-    new IntersectionObserver(function(en){cotVisible=en[0].isIntersecting;pedir()},{threshold:.15}).observe(cot);
     /* El arco crece al mismo tiempo que aparece el texto (en celular, cuando ya se ve) */
     new IntersectionObserver(function(en,o){ if(en[0].isIntersecting){o.disconnect();setTimeout(function(){$('#benFig').classList.add('listo')},2300)} },{rootMargin:'0px 0px -8% 0px',threshold:.08}).observe($('#benFig'));
+    new IntersectionObserver(function(en,o){ if(en[0].isIntersecting){o.disconnect();var c=$('#plComp');c.classList.add('in');setTimeout(function(){c.classList.add('vivo')},1600)} },{threshold:.25}).observe($('#plComp'));
     new IntersectionObserver(function(en,o){ if(en[0].isIntersecting){$('#arco').classList.add('in');o.disconnect()} },{rootMargin:'0px 0px -8% 0px',threshold:desk.matches?.02:.28}).observe($('#arcoCaja'));
-  } else { rv.forEach(function(el){el.classList.add('in')}); $('#arco').classList.add('in'); }
+  } else { rv.forEach(function(el){el.classList.add('in')}); $('#arco').classList.add('in'); $('#plComp').classList.add('in'); }
 
 
   /* Tarjeta de opiniones: aparece, cuenta las reseñas y se inclina con el puntero */
@@ -907,29 +923,15 @@ html.js .rv.in{opacity:1;translate:0 0}
   } else { opi.classList.add('in'); }
 
 
-  /* Si el formulario no cabe en la pantalla, deja de acompañar y se queda junto al técnico */
-  function medirForm(){ var f=$('#form'); if(!f) return; f.classList.remove('alto'); var hd=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--head'))||76; if(f.offsetHeight+hd+40>innerHeight) f.classList.add('alto'); }
-  medirForm(); window.addEventListener('resize',medirForm);
 
-  /* Formulario: arma el mensaje y abre WhatsApp */
-  var form=$('#form'), nota=$('#formNota');
-  form.addEventListener('submit',function(e){
-    e.preventDefault();
-    var d=new FormData(form), falta=['nombre','correo','telefono'].filter(function(n){return !String(d.get(n)||'').trim()});
-    if(falta.length||!form.checkValidity()){
-      nota.textContent='Revisa tu nombre, correo y teléfono para poder cotizarte.';
-      var el=form.querySelector(':invalid'); if(el) el.focus();
-      return;
-    }
-    var msg='¡Hola! Necesito una cotización de fumigación.\n'+
-      'Nombre: '+d.get('nombre')+'\nCorreo: '+d.get('correo')+'\nTeléfono: '+d.get('telefono')+
-      '\nServicio: '+d.get('servicio')+'\nPlaga: '+d.get('plaga')+'\nCiudad: '+d.get('ciudad');
-    medir('formulario','cierre');
-    nota.textContent='Abriendo WhatsApp con tus datos…';
-    window.location.href=WA+encodeURIComponent(msg);
-  });
+  /* Reseñas: flechas que desplazan el carrusel (sin enlaces) */
+  var gL=$('#gLista'), gP=$('#gPrev'), gN=$('#gNext');
+  function gEstado(){ gP.disabled=gL.scrollLeft<8; gN.disabled=gL.scrollLeft+gL.clientWidth>gL.scrollWidth-8; }
+  function gMover(d){ var c=gL.querySelector('.g-card'); gL.scrollBy({left:d*(c.offsetWidth+16),behavior:reduce.matches?'auto':'smooth'}); }
+  gP.addEventListener('click',function(){gMover(-1)}); gN.addEventListener('click',function(){gMover(1)});
+  gL.addEventListener('scroll',gEstado,{passive:true}); window.addEventListener('resize',gEstado); gEstado();
 })();
 </script>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.7 14.900L2 22l5.200-1.300A10 10 0 1 0 12 2Zm0 1.800a8.200 8.200 0 1 1-4.300 15.200l-.3-.2-2.800.7.7-2.700-.2-.3A8.200 8.200 0 0 1 12 3.800Zm-3.300 3.400c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.400s1 2.800 1.200 3c.1.2 2 3.200 5 4.400 2.400 1 2.900.8 3.500.7.5 0 1.700-.7 1.900-1.300.2-.7.2-1.200.2-1.300-.1-.2-.3-.2-.6-.4l-1.900-.9c-.3-.1-.5-.1-.7.1l-.9 1.100c-.1.2-.3.2-.6.1-.3-.2-1.200-.5-2.300-1.400-.8-.8-1.400-1.700-1.600-2-.1-.3 0-.4.1-.6l.5-.5.3-.5c.1-.2 0-.4 0-.6l-.9-2.100c-.2-.5-.4-.5-.6-.5Z"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-tel" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></symbol><symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.7 14.900L2 22l5.200-1.300A10 10 0 1 0 12 2Zm0 1.800a8.200 8.200 0 1 1-4.300 15.200l-.3-.2-2.800.7.7-2.700-.2-.3A8.200 8.200 0 0 1 12 3.800Zm-3.300 3.400c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.400s1 2.800 1.200 3c.1.2 2 3.200 5 4.400 2.400 1 2.900.8 3.500.7.5 0 1.700-.7 1.900-1.300.2-.7.2-1.200.2-1.300-.1-.2-.3-.2-.6-.4l-1.900-.9c-.3-.1-.5-.1-.7.1l-.9 1.100c-.1.2-.3.2-.6.1-.3-.2-1.200-.5-2.300-1.400-.8-.8-1.400-1.700-1.600-2-.1-.3 0-.4.1-.6l.5-.5.3-.5c.1-.2 0-.4 0-.6l-.9-2.100c-.2-.5-.4-.5-.6-.5Z"/></symbol></svg>
 </body>
 </html>
