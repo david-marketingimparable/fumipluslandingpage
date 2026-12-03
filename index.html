@@ -23,7 +23,7 @@
   --pino:#0c2417;
   --pino-2:#143424;
   --verde:#1b7a3c;
-  --naranja:#f4841f;--wa:#248c44;
+  --naranja:#f4841f;--wa:#1f803d;
   --papel:#f3f5ef;
   --blanco:#ffffff;
   --tinta:#101a13;
@@ -56,7 +56,7 @@ h2.d{font-size:clamp(2.7rem,7.2vw,5.6rem);text-wrap:balance}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:54px;padding:0 1.6em;border-radius:999px;font-weight:700;font-size:1rem;text-decoration:none;border:0;cursor:pointer;transition:transform .2s ease,background-color .2s ease}
 .btn svg{width:1.35em;height:1.35em;flex:none}
 .btn-wa{background:var(--wa);color:#fff}
-.btn-wa:hover{background:#2ba352;transform:translateY(-2px)}
+.btn-wa:hover{background:#176b34;transform:translateY(-2px)}
 .btn-linea{border:1.5px solid currentColor;background:transparent}
 .btn-linea:hover{background:rgba(255,255,255,.1)}
 .tel{font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:.5em;min-height:48px}
@@ -157,6 +157,7 @@ h2.d{font-size:clamp(2.7rem,7.2vw,5.6rem);text-wrap:balance}
 .svc-fotos img.g{width:100%;height:100%;object-fit:cover}
 .svc-txt{padding:24px 22px 26px;display:grid;gap:10px;align-content:center}
 .svc .num{font-size:.8rem;font-weight:700;letter-spacing:.14em;opacity:.7}
+.svc.c .num,.p2 .paso-txt b,.p3 .paso-txt b{opacity:1}
 .svc h3{font-size:clamp(2.2rem,5.4vw,4.2rem)}
 .svc p{max-width:34ch;font-size:1.02rem}
 .svc .flecha{margin-top:8px}
@@ -284,6 +285,7 @@ dialog.lb::backdrop{background:rgba(6,18,11,.94)}
 .paso-ico{position:absolute;left:clamp(22px,4vw,46px);top:clamp(22px,4vw,46px);width:54px;height:54px;translate:0 calc(var(--par,0)*-26px)}
 .paso-ico svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
 .paso-n{position:absolute;right:clamp(14px,3vw,38px);top:clamp(4px,1.4vw,16px);font-family:var(--display);font-stretch:62%;font-weight:800;font-size:clamp(7.5rem,17vw,13rem);line-height:.86;opacity:.15;translate:0 calc(var(--par,0)*70px)}
+.paso-n::before{content:attr(data-n)}
 .paso-txt{position:relative;translate:0 calc(var(--par,0)*34px)}
 .paso-txt b{display:block;font-size:.72rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;margin-bottom:10px;opacity:.75}
 .paso-txt h3{font-size:clamp(2.3rem,4.6vw,3.7rem)}
@@ -425,7 +427,7 @@ html.js .rv.in{opacity:1;translate:0 0}
         <p class="veinte d rv" aria-hidden="true"><small>+</small><span id="veinte">20</span></p>
         <h2 class="d rv">Más de 20 años de experiencia en control de plagas</h2>
         <p class="txt rv">Atendemos casas, comercios e industria en Monterrey y el área metropolitana, con técnicos certificados y procedimientos con apego a normatividad.</p>
-        <p class="iso rv"><img src="img/iso-160.webp" width="160" height="160" loading="lazy" alt="Sello ISO 9001:2015">Sello ISO 9001:2015</p>
+        <p class="iso rv"><img src="img/iso-160.webp" width="160" height="160" loading="lazy" alt="">Sello ISO 9001:2015</p>
       </div>
       <div class="arco-caja" id="arcoCaja">
         <div class="arco" id="arco">
@@ -610,19 +612,19 @@ html.js .rv.in{opacity:1;translate:0 0}
     <ol class="pila" id="pila">
       <li class="paso p1" style="--i:0"><div class="paso-in">
         <span class="paso-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.800 7L4 20l1.100-4.600A8 8 0 1 1 21 12Z"/><path d="M9 11h6M9 14h4"/></svg></span>
-        <span class="paso-n" aria-hidden="true">01</span>
+        <span class="paso-n" data-n="01" aria-hidden="true"></span>
         <div class="paso-txt"><b>Paso 01</b><h3 class="d">Nos escribes</h3><p>Dinos por WhatsApp o por llamada qué plaga tienes y en qué zona estás.</p></div></div></li>
       <li class="paso p2" style="--i:1"><div class="paso-in">
         <span class="paso-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 3.500h6v3H9z"/><path d="M9 5H6v15.500h12V5h-3"/><path d="M9 11h6M9 14.500h6M9 18h3"/></svg></span>
-        <span class="paso-n" aria-hidden="true">02</span>
+        <span class="paso-n" data-n="02" aria-hidden="true"></span>
         <div class="paso-txt"><b>Paso 02</b><h3 class="d">Te cotizamos</h3><p>Recibes atención según tu zona, tipo de plaga y espacio.</p></div></div></li>
       <li class="paso p3" style="--i:2"><div class="paso-in">
         <span class="paso-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16v14.500H4z"/><path d="M4 10.500h16M8 3.500V8M16 3.500V8"/><path d="m9 15.500 2 2 4-4.200"/></svg></span>
-        <span class="paso-n" aria-hidden="true">03</span>
+        <span class="paso-n" data-n="03" aria-hidden="true"></span>
         <div class="paso-txt"><b>Paso 03</b><h3 class="d">Agendamos</h3><p>Acordamos día y hora para tu casa, comercio o industria.</p></div></div></li>
       <li class="paso p4" style="--i:3"><div class="paso-in">
         <span class="paso-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7.500 3v5.500c0 4.500-3.100 8.200-7.500 9.500-4.400-1.300-7.500-5-7.500-9.500V6L12 3Z"/><path d="m8.800 12 2.300 2.300 4.200-4.500"/></svg></span>
-        <span class="paso-n" aria-hidden="true">04</span>
+        <span class="paso-n" data-n="04" aria-hidden="true"></span>
         <div class="paso-txt"><b>Paso 04</b><h3 class="d">Fumigamos</h3><p>Un técnico certificado aplica el tratamiento con productos biodegradables.</p></div></div></li>
     </ol>
   </div>
