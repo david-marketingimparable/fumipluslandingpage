@@ -72,6 +72,10 @@ h2.d{font-size:clamp(2.7rem,7.2vw,5.6rem);text-wrap:balance}
 .marca img{display:block;width:112px;height:auto}
 .top-acc{display:flex;align-items:center;gap:22px}
 .top .btn{min-height:42px;font-size:.9rem;padding:0 1.15em}
+/* El botón del encabezado solo aparece cuando el de la portada ya no se ve (en celular lo cubre la barra inferior) */
+.top .btn-wa{transition:opacity .3s ease,translate .3s ease,visibility 0s linear 0s}
+.top:not(.cta) .btn-wa{opacity:0;translate:0 -8px;visibility:hidden;pointer-events:none;transition:opacity .3s ease,translate .3s ease,visibility 0s linear .3s}
+@media (max-width:899px){.top .btn-wa{display:none}}
 
 /* Portada */
 .hero{background:var(--pino);color:#fff;position:relative}
@@ -810,11 +814,12 @@ html.js .rv.in{opacity:1;translate:0 0}
   lb.addEventListener('touchend',function(e){ if(tx0===null)return; var d=e.changedTouches[0].clientX-tx0; if(Math.abs(d)>50) ver(cur+(d<0?1:-1)); tx0=null },{passive:true});
 
   /* Scroll: un solo ciclo por cuadro */
-  var top=$('#top'), barra=$('#barra'), hero=$('#inicio'), cot=$('#cotizar'), tick=false, cotVisible=false;
+  var top=$('#top'), heroBtn=$('[data-lugar="portada"]'), barra=$('#barra'), hero=$('#inicio'), cot=$('#cotizar'), tick=false, cotVisible=false;
   function actualizar(){
     tick=false;
     var y=window.scrollY, vh=window.innerHeight;
     top.classList.toggle('solid',y>24);
+    top.classList.toggle('cta',heroBtn.getBoundingClientRect().bottom<top.offsetHeight);
     barra.classList.toggle('show',y>vh*.75&&!cotVisible);
     if(!reduce.matches){
       var hh=hero.offsetHeight;
