@@ -217,9 +217,11 @@ html.js .arco.in .arco-linea path{stroke-dashoffset:0}
 .opi-fig img{display:block;width:100%;height:auto;aspect-ratio:5/4;object-fit:cover;border-radius:22px;box-shadow:0 26px 50px -28px rgba(0,0,0,.8)}
 .chip{position:absolute;display:flex;align-items:center;gap:8px;background:#fff;color:var(--tinta);border-radius:14px;padding:9px 13px;font-size:.8rem;font-weight:600;line-height:1.25;box-shadow:0 14px 30px -14px rgba(0,0,0,.6);translate:calc(var(--mx,0)*var(--z)*1px) calc(var(--my,0)*var(--z)*1px);transition:translate .45s cubic-bezier(.2,.7,.2,1)}
 .chip b{color:var(--naranja);font-size:.95rem;letter-spacing:.05em}
-.ch1{left:-14px;top:18px}
-.ch2{right:-14px;top:42%;flex-direction:column;gap:0;padding:10px 16px;text-align:center}
-.ch2 b{font-family:var(--display);font-stretch:62%;font-weight:800;font-size:2.1rem;line-height:1;color:var(--verde);letter-spacing:0}
+.sello{right:-30px;top:-34px;width:150px;padding:0;background:none;border-radius:50%;box-shadow:0 16px 30px -12px rgba(0,0,0,.65)}
+.sello svg{display:block;width:100%;height:auto}
+.sello text{fill:#fff;font-family:var(--display);font-stretch:62%;font-weight:800;font-size:11.5px;letter-spacing:.05em}
+.sello-anillo{transform-box:view-box;transform-origin:60px 60px;animation:gira 22s linear infinite}
+@keyframes gira{to{rotate:360deg}}
 .ch3{left:18px;right:44px;bottom:-16px;font-weight:500;font-style:italic}
 html.js .opi-fig img{clip-path:inset(12% 12% 12% 12% round 22px);opacity:0;transition:clip-path 1s cubic-bezier(.2,.7,.2,1),opacity .5s ease}
 html.js .opi-fig.in img{clip-path:inset(0 0 0 0 round 22px);opacity:1}
@@ -227,7 +229,7 @@ html.js .opi-fig .chip{opacity:0;scale:.6;transition:opacity .4s ease,scale .6s 
 html.js .opi-fig.in .chip{opacity:1;scale:1}
 html.js .opi-fig.vivo .chip{animation:flota2 6s ease-in-out calc(var(--i)*-2s) infinite}
 @keyframes flota2{0%,100%{margin-top:0}50%{margin-top:-6px}}
-@media (max-width:560px){.ch1{left:-6px}.ch2{right:-6px}}
+@media (max-width:560px){.sello{right:-8px;top:-22px;width:116px}}
 .opi-res .mejor{font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#fff;margin-top:14px;max-width:30ch}
 .citas{list-style:none;padding:0}
 .citas li{padding:26px 0;border-top:1px solid var(--linea-clara);display:grid;gap:12px}
@@ -391,6 +393,7 @@ html.js .rv.in{opacity:1;translate:0 0}
   html.js .arco-linea path{stroke-dashoffset:0!important;transition:none}
   .paso{position:relative!important;top:auto!important;height:auto!important;min-height:260px;margin-bottom:16px!important}
   .pro-cab{position:static!important}
+  .sello-anillo{animation:none!important}
   html.js .opi-fig img,html.js .opi-fig .chip{clip-path:none!important;opacity:1!important;scale:1!important;transition:none!important;animation:none!important}
   html.js .ben-base,html.js .ben-ic{scale:1!important;opacity:1!important;translate:none!important;rotate:none!important;transition:none!important;animation:none!important}
   .hero{height:auto!important}
@@ -505,9 +508,8 @@ html.js .rv.in{opacity:1;translate:0 0}
       <figure class="opi-fig" id="opiFig">
         <div class="opi-tilt">
           <img src="img/tecnico-satisfecho-800.webp" srcset="img/tecnico-satisfecho-520.webp 520w, img/tecnico-satisfecho-800.webp 800w" sizes="(min-width: 900px) 420px, 92vw" width="800" height="640" loading="lazy" alt="Técnico de FumiPlus con el pulgar arriba junto a la unidad de servicio">
-          <span class="chip ch1" style="--i:0;--z:1.6"><b aria-hidden="true">★★★★★</b>Excelente en Google</span>
-          <span class="chip ch2" style="--i:1;--z:2.4"><b id="opiNum">70</b>reseñas</span>
-          <span class="chip ch3" style="--i:2;--z:1.1">“Servicio rápido y atención impecable.”</span>
+          <span class="chip sello" style="--i:0;--z:2.4" role="img" aria-label="Usamos materiales biodegradables y orgánicos"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="58" fill="#1b7a3c"/><circle cx="60" cy="60" r="54" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1"/><g class="sello-anillo"><path id="selloArco" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1-90 0" fill="none"/><text><textPath href="#selloArco" textLength="280" lengthAdjust="spacing">USAMOS MATERIALES · BIODEGRADABLES Y ORGÁNICOS ·</textPath></text></g><circle cx="60" cy="60" r="31" fill="#fff"/><path d="M60 80c0-14 2-24 12-33M60 80c-1-9-4-15-11-20" fill="none" stroke="#1b7a3c" stroke-width="3" stroke-linecap="round"/><path d="M72 47c-9 1-14 6-15 14 9 0 15-5 15-14Z" fill="#1b7a3c"/><path d="M49 60c-1-7-6-11-13-11 0 7 5 11 13 11Z" fill="#f4841f"/></svg></span>
+          <span class="chip ch3" style="--i:1;--z:1.1">“Servicio rápido y atención impecable.”</span>
         </div>
       </figure>
     </div>
@@ -873,11 +875,10 @@ html.js .rv.in{opacity:1;translate:0 0}
 
 
   /* Tarjeta de opiniones: aparece, cuenta las reseñas y se inclina con el puntero */
-  var opi=$('#opiFig'), opiT=$('.opi-tilt'), opiNum=$('#opiNum');
+  var opi=$('#opiFig'), opiT=$('.opi-tilt');
   function opiEntra(){
     opi.classList.add('in');
     if(reduce.matches) return;
-    var t0=null; (function paso(ts){ if(t0===null)t0=ts; var k=clamp((ts-t0-500)/1100); opiNum.textContent=Math.round(70*(1-Math.pow(1-k,3))); if(k<1)requestAnimationFrame(paso) })(performance.now());
     setTimeout(function(){opi.classList.add('vivo')},1600);
   }
   if('IntersectionObserver' in window&&!reduce.matches){
