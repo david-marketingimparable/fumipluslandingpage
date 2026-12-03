@@ -218,22 +218,28 @@ html.js .arco.in .arco-linea path{stroke-dashoffset:0}
 .opi-res p{color:rgba(255,255,255,.8)}
 .opi-fig{margin:28px 0 0;max-width:420px;perspective:900px}
 .opi-tilt{position:relative;border-radius:22px;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .45s cubic-bezier(.2,.7,.2,1)}
-.opi-fig img{display:block;width:100%;height:auto;aspect-ratio:5/4;object-fit:cover;border-radius:22px;box-shadow:0 26px 50px -28px rgba(0,0,0,.8)}
+.opi-tilt>img{display:block;width:100%;height:auto;aspect-ratio:5/4;object-fit:cover;border-radius:22px;box-shadow:0 26px 50px -28px rgba(0,0,0,.8)}
 .chip{position:absolute;display:flex;align-items:center;gap:8px;background:#fff;color:var(--tinta);border-radius:14px;padding:9px 13px;font-size:.8rem;font-weight:600;line-height:1.25;box-shadow:0 14px 30px -14px rgba(0,0,0,.6);translate:calc(var(--mx,0)*var(--z)*1px) calc(var(--my,0)*var(--z)*1px);transition:translate .45s cubic-bezier(.2,.7,.2,1)}
 .chip b{color:var(--naranja);font-size:.95rem;letter-spacing:.05em}
 .sello{right:-30px;top:-34px;width:150px;padding:0;background:none;border-radius:50%;box-shadow:0 16px 30px -12px rgba(0,0,0,.65)}
 .sello svg{display:block;width:100%;height:auto}
-.sello text{fill:#fff;font-family:var(--display);font-stretch:62%;font-weight:800;font-size:11.5px;letter-spacing:.05em}
-.sello-anillo{transform-box:view-box;transform-origin:60px 60px;animation:gira 22s linear infinite}
+.sello text{fill:#fff;stroke:#fff;stroke-width:.4px;font-family:Montserrat,system-ui,sans-serif;font-weight:700;font-size:12.6px}
+.cofe{left:-26px;top:38%;flex-direction:column;align-items:flex-start;gap:5px;padding:10px 14px 12px;width:178px}
+.cofe small{font-size:.62rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#4c5a50}
+.cofe img{display:block;width:100%;height:auto;aspect-ratio:4/1;object-fit:contain;border-radius:0;box-shadow:none}
+.opi-nota{margin-top:40px;max-width:420px;font-size:.92rem;color:rgba(255,255,255,.8)}
+.opi-nota b{color:#fff}
+.sello-flechas{animation:recicla 6s cubic-bezier(.6,0,.3,1) infinite}
+@keyframes recicla{0%,72%{rotate:0deg}100%{rotate:120deg}}
 @keyframes gira{to{rotate:360deg}}
 .ch3{left:18px;right:44px;bottom:-16px;font-weight:500;font-style:italic}
-html.js .opi-fig img{clip-path:inset(12% 12% 12% 12% round 22px);opacity:0;transition:clip-path 1s cubic-bezier(.2,.7,.2,1),opacity .5s ease}
-html.js .opi-fig.in img{clip-path:inset(0 0 0 0 round 22px);opacity:1}
+html.js .opi-tilt>img{clip-path:inset(12% 12% 12% 12% round 22px);opacity:0;transition:clip-path 1s cubic-bezier(.2,.7,.2,1),opacity .5s ease}
+html.js .opi-fig.in .opi-tilt>img{clip-path:inset(0 0 0 0 round 22px);opacity:1}
 html.js .opi-fig .chip{opacity:0;scale:.6;transition:opacity .4s ease,scale .6s cubic-bezier(.3,1.5,.5,1),translate .45s cubic-bezier(.2,.7,.2,1);transition-delay:calc(.55s + var(--i)*.18s),calc(.55s + var(--i)*.18s),0s}
 html.js .opi-fig.in .chip{opacity:1;scale:1}
 html.js .opi-fig.vivo .chip{animation:flota2 6s ease-in-out calc(var(--i)*-2s) infinite}
 @keyframes flota2{0%,100%{margin-top:0}50%{margin-top:-6px}}
-@media (max-width:560px){.sello{right:-8px;top:-22px;width:116px}}
+@media (max-width:560px){.sello{right:-8px;top:-22px;width:116px}.cofe{left:-8px;top:40%;width:146px;padding:8px 11px 10px}.cofe small{font-size:.56rem;letter-spacing:.1em;white-space:nowrap}}
 .opi-res .mejor{font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#fff;margin-top:14px;max-width:30ch}
 .citas{list-style:none;padding:0}
 .citas li{padding:26px 0;border-top:1px solid var(--linea-clara);display:grid;gap:12px}
@@ -397,8 +403,8 @@ html.js .rv.in{opacity:1;translate:0 0}
   html.js .arco-linea path{stroke-dashoffset:0!important;transition:none}
   .paso{position:relative!important;top:auto!important;height:auto!important;min-height:260px;margin-bottom:16px!important}
   .pro-cab{position:static!important}
-  .sello-anillo{animation:none!important}
-  html.js .opi-fig img,html.js .opi-fig .chip{clip-path:none!important;opacity:1!important;scale:1!important;transition:none!important;animation:none!important}
+  .sello-flechas{animation:none!important}
+  html.js .opi-tilt>img,html.js .opi-fig .chip{clip-path:none!important;opacity:1!important;scale:1!important;transition:none!important;animation:none!important}
   html.js .ben-base,html.js .ben-ic{scale:1!important;opacity:1!important;translate:none!important;rotate:none!important;transition:none!important;animation:none!important}
   .hero{height:auto!important}
   .stage{position:relative!important}
@@ -512,10 +518,12 @@ html.js .rv.in{opacity:1;translate:0 0}
       <figure class="opi-fig" id="opiFig">
         <div class="opi-tilt">
           <img src="img/tecnico-satisfecho-800.webp" srcset="img/tecnico-satisfecho-520.webp 520w, img/tecnico-satisfecho-800.webp 800w" sizes="(min-width: 900px) 420px, 92vw" width="800" height="640" loading="lazy" alt="Técnico de FumiPlus con el pulgar arriba junto a la unidad de servicio">
-          <span class="chip sello" style="--i:0;--z:2.4" role="img" aria-label="Usamos materiales biodegradables y orgánicos"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="58" fill="#1b7a3c"/><circle cx="60" cy="60" r="54" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1"/><g class="sello-anillo"><path id="selloArco" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1-90 0" fill="none"/><text><textPath href="#selloArco" textLength="280" lengthAdjust="spacing">USAMOS MATERIALES · BIODEGRADABLES Y ORGÁNICOS ·</textPath></text></g><circle cx="60" cy="60" r="31" fill="#fff"/><path d="M60 80c0-14 2-24 12-33M60 80c-1-9-4-15-11-20" fill="none" stroke="#1b7a3c" stroke-width="3" stroke-linecap="round"/><path d="M72 47c-9 1-14 6-15 14 9 0 15-5 15-14Z" fill="#1b7a3c"/><path d="M49 60c-1-7-6-11-13-11 0 7 5 11 13 11Z" fill="#f4841f"/></svg></span>
-          <span class="chip ch3" style="--i:1;--z:1.1">“Servicio rápido y atención impecable.”</span>
+          <span class="chip sello" style="--i:0;--z:2.4" role="img" aria-label="Productos biodegradables y orgánicos"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="selloAro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd13f"/><stop offset="1" stop-color="#33a64a"/></linearGradient><linearGradient id="selloFle" gradientUnits="userSpaceOnUse" x1="-12" y1="0" x2="11.5" y2="0"><stop offset="0" stop-color="#b3dc63"/><stop offset=".55" stop-color="#6cbf46"/><stop offset="1" stop-color="#36a64a"/></linearGradient><path id="selloArr" d="M16.6 60A43.4 43.4 0 0 1 103.4 60"/><path id="selloAba" d="M7.9 60A52.1 52.1 0 0 0 112.1 60"/></defs><circle cx="60" cy="60" r="58" fill="url(#selloAro)"/><circle cx="60" cy="60" r="37.5" fill="#fff"/><circle cx="60" cy="60" r="37.5" fill="none" stroke="#2f8f3f" stroke-opacity=".18" stroke-width="1.2"/><text><textPath href="#selloArr" startOffset="50%" text-anchor="middle" textLength="116" lengthAdjust="spacingAndGlyphs">BIODEGRADABLE</textPath></text><text><textPath href="#selloAba" startOffset="50%" text-anchor="middle" textLength="94" lengthAdjust="spacingAndGlyphs">Y ORGÁNICO</textPath></text><circle cx="12.3" cy="60" r="2.3" fill="#fff"/><circle cx="107.7" cy="60" r="2.3" fill="#fff"/><g transform="translate(60 61.5) scale(1.42)"><g class="sello-flechas" fill="url(#selloFle)"><g transform="rotate(180)"><path d="M-12 -11H3V-13.5L11.5 -8 3 -2.5V-5H-8.5Z"/></g><g transform="rotate(300)"><path d="M-12 -11H3V-13.5L11.5 -8 3 -2.5V-5H-8.5Z"/></g><g transform="rotate(60)"><path d="M-12 -11H3V-13.5L11.5 -8 3 -2.5V-5H-8.5Z"/></g></g></g></svg></span>
+          <span class="chip cofe" style="--i:1;--z:1.7"><small>Certificados por</small><img src="img/cofepris-440.webp" width="440" height="110" loading="lazy" alt="COFEPRIS, Comisión Federal para la Protección contra Riesgos Sanitarios"></span>
+          <span class="chip ch3" style="--i:2;--z:1.1">“Servicio rápido y atención impecable.”</span>
         </div>
       </figure>
+      <p class="opi-nota rv">Los productos que usamos para fumigar son <b>biodegradables y orgánicos</b>, y estamos <b>certificados por COFEPRIS</b>.</p>
     </div>
     <ul class="citas">
       <li class="rv"><blockquote>Es la primera vez que contratamos el servicio y muy puntuales, explican todo y muy atentos, garantizando eficacia en el servicio</blockquote><cite>Ani R.</cite></li>
